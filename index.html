@@ -170,7 +170,7 @@ function setLang(l) {
 }
 document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 let saved = null; try { saved = localStorage.getItem('anadir-lang'); } catch (e) {}
-setLang(saved || (navigator.language || 'ar').slice(0, 2));
+setLang(saved || 'ar'); // Arabic first; a visitor's own choice is remembered
 </script>
 </body>
 </html>
