@@ -41,6 +41,7 @@ h2{font-family:"Reem Kufi","Space Grotesk",sans-serif;font-size:30px;margin:0 0 
 .role{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
 .role h3{margin:0 0 4px;font-size:21px}.role .who{color:var(--gold-d);font-weight:600;font-size:14px;margin-bottom:14px}
 .role ol{margin:0;padding-inline-start:22px}.role li{margin-bottom:8px}
+.role p{margin:0;color:var(--mute);font-size:16px}.price{font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:600;margin:6px 0 10px;color:var(--ink)}.note a{color:var(--ink);font-weight:600}.note a:hover{color:var(--ink2)}
 .role a{color:var(--ink);font-weight:600}.role a:hover{color:var(--ink2)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
 .facts h3{font-size:18px;margin:0 0 6px}.facts p{margin:0;color:var(--mute);font-size:16px}
@@ -74,7 +75,7 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
 <section><div class="wrap">
   <h2 data-t="howH"></h2><p class="lead" data-t="howLead"></p>
   <div class="roles">
-    <div class="role"><h3 data-t="aH"></h3><div class="who" data-t="aWho"></div><ol><li data-t="a1"></li><li data-t="a2"></li><li data-t="a3"></li><li data-t="a4"></li></ol></div>
+    <div class="role"><h3 data-t="aH"></h3><div class="who" data-t="aWho"></div><ol><li data-t="a1"></li><li data-t="a2"></li><li data-t="a3"></li><li data-t="a4"></li><li data-t="a5"></li></ol></div>
     <div class="role"><h3 data-t="rH"></h3><div class="who" data-t="rWho"></div><ol><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li></ol></div>
     <div class="role"><h3 data-t="nH"></h3><div class="who" data-t="nWho"></div><ol><li data-t="n1"></li><li data-t="n2"></li><li data-t="n3"></li></ol></div>
   </div>
@@ -91,7 +92,17 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
   <div class="note" data-t="limit"></div>
 </div></section>
 
-<section><div class="wrap">
+<section id="prices"><div class="wrap">
+  <h2 data-t="prH"></h2><p class="lead" data-t="prLead"></p>
+  <div class="roles">
+    <div class="role"><h3 data-t="pr1h"></h3><div class="price" data-t="pr1p"></div><p data-t="pr1"></p></div>
+    <div class="role"><h3 data-t="pr2h"></h3><div class="price" data-t="pr2p"></div><p data-t="pr2"></p></div>
+    <div class="role"><h3 data-t="pr3h"></h3><div class="price" data-t="pr3p"></div><p data-t="pr3"></p></div>
+  </div>
+  <div class="note"><span data-t="prRules"></span> <span data-t="prBuy"></span> <a href="mailto:aggoun.r.c@gmail.com" dir="ltr">aggoun.r.c@gmail.com</a></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
   <h2 data-t="iH"></h2><p class="lead" data-t="iLead"></p>
   <div class="roles">
     <div class="role"><ol><li data-t="i1"></li><li data-t="i2"></li><li data-t="i3"></li></ol></div>
@@ -102,42 +113,51 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
 <footer><div class="wrap"><div id="contact-line"></div><div>© 2026 النذير للنشر · A-NADIR Publications</div></div></footer>
 
 <script>
-const CONTACT = ""; // filled in by the owner: email or phone shown in the footer
+const CONTACT = "aggoun.r.c@gmail.com";
 const T = {
 ar: { dir: 'rtl',
  h1: 'بِع كتابك مباشرةً، وهو محميّ.', sub: 'النذير للنشر تمنح المؤلّف تطبيقًا يقفل كتابه بصيغة PDF. يرسل المؤلّف الملف المقفل لمن يشاء، ولا يُفتح إلا بمفتاح خاص بحاسوب المشتري.',
- dlPub: 'تنزيل تطبيق الناشر', dlPubSub: 'للمؤلّفين والناشرين · يتطلّب تفعيلًا', dlRead: 'تنزيل تطبيق القارئ', dlReadSub: 'للقرّاء · مجاني', req: 'ويندوز 10 أو 11، 64 بت. الواجهة بالعربية والفرنسية والإنجليزية.',
+ dlPub: 'تنزيل تطبيق الناشر', dlPubSub: 'للمؤلّفين · الرخصة 10,000 دج وتشمل 30 مفتاحًا', dlRead: 'تنزيل تطبيق القارئ', dlReadSub: 'للقرّاء · مجاني', req: 'ويندوز 10 أو 11، 64 بت. الواجهة بالعربية والفرنسية والإنجليزية.',
  howH: 'كيف يعمل', howLead: 'ثلاثة أطراف، وكل طرف له خطوات قليلة.',
- aH: 'المؤلّف', aWho: 'تطبيق الناشر A-NADIR Publisher', a1: 'نزِّل تطبيق الناشر واطلب تفعيله من النذير للنشر (تفعيل لحاسوب واحد).', a2: 'اختر ملف PDF لكتابك. يفحصه التطبيق ثم يحوّله إلى ملف كتاب مقفل (‎.pbook).', a3: 'أرسِل الملف المقفل إلى المشترين أو ضعه على موقعك.', a4: 'اكتب في بياناتك طريقة الدفع التي تريدها. يراها القارئ على الكتاب المقفل.',
- rH: 'القارئ', rWho: 'تطبيق القارئ A-NADIR Reader', r1: 'نزِّل تطبيق القارئ المجاني.', r2: 'أضِف ملف الكتاب الذي استلمته. يظهر مقفلًا مع الغلاف وطريقة الدفع.', r3: 'ادفع ثمن الكتاب ثم أرسِل «طلب المفتاح» من التطبيق إلى النذير للنشر.', r4: 'ألصِق المفتاح الذي تستلمه واقرأ.',
- nH: 'النذير للنشر', nWho: 'التفعيل والمفاتيح', n1: 'تفعّل تطبيق الناشر لكل مؤلّف على حاسوبه.', n2: 'تستلم طلب المفتاح من المشتري وتُصدر مفتاحًا يعمل على حاسوبه فقط.', n3: 'تسجّل كل مفتاح صادر: الكتاب، المشتري، التاريخ.',
+ aH: 'المؤلّف', aWho: 'تطبيق الناشر A-NADIR Publisher', a1: 'نزِّل تطبيق الناشر واشترِ الرخصة من النذير للنشر. تستلم رمز تفعيل لحاسوبك.', a2: 'اختر ملف PDF لكتابك. يفحصه التطبيق ثم يحوّله إلى ملف كتاب مقفل (‎.pbook).', a3: 'أرسِل الملف المقفل إلى المشترين أو ضعه على موقعك.', a4: 'يدفع لك القارئ مباشرةً بالطريقة التي تحدّدها، ثم يرسل إليك طلب مفتاح.', a5: 'أرسِل الطلب إلى النذير للنشر من التطبيق، استلم المفتاح، وأرسِله إلى القارئ.',
+ rH: 'القارئ', rWho: 'تطبيق القارئ A-NADIR Reader', r1: 'نزِّل تطبيق القارئ المجاني.', r2: 'أضِف ملف الكتاب الذي استلمته. يظهر مقفلًا مع الغلاف وطريقة الدفع.', r3: 'ادفع ثمن الكتاب للمؤلّف، ثم أرسِل إليه «طلب المفتاح» من التطبيق.', r4: 'ألصِق المفتاح الذي يرسله إليك المؤلّف واقرأ.',
+ nH: 'النذير للنشر', nWho: 'التفعيل والمفاتيح', n1: 'تفعّل تطبيق الناشر لكل مؤلّف على حاسوبه.', n2: 'تستلم طلبيّة المؤلّف وتُصدر مفتاحًا يعمل على حاسوب القارئ فقط.', n3: 'تسجّل كل مفتاح صادر: الكتاب، المشتري، التاريخ.',
  pH: 'ما الذي تفعله الحماية', pLead: 'الهدف منع النسخ السهل، وجعل كل نسخة منسوبة إلى صاحبها.',
  f1h: 'ملف مشفَّر', f1: 'الملف المقفل ليس PDF. لا يفتحه أي برنامج آخر.', f2h: 'مفتاح لحاسوب واحد', f2: 'المفتاح المُرسَل إلى صديق لا يعمل على حاسوبه.', f3h: 'اسم المشتري على كل صفحة', f3: 'يظهر بريد المشتري ورقم المفتاح على صفحات نسخته.', f4h: 'لا طباعة ولا نسخ', f4: 'تطبيق القارئ لا يطبع ولا ينسخ ولا يحفظ، ويُستثنى من لقطات الشاشة في ويندوز.',
  limit: 'لا توجد حماية مطلقة: يمكن دائمًا تصوير الشاشة بهاتف. ما نقدّمه حماية معقولة وإمكانية تتبّع النسخة المسرَّبة.',
+ prH: 'الأسعار', prLead: 'التطبيقان مجانيان للتنزيل. يدفع المؤلّف الرخصة مرة واحدة، ثم مبلغًا ثابتًا عن كل نسخة مباعة مهما كان سعر كتابه.',
+ pr1h: 'رخصة الناشر', pr1p: '10,000 دج', pr1: 'تُدفع مرة واحدة، لحاسوب واحد، وتشمل 30 مفتاحًا للقرّاء.', pr2h: 'حزمة مفاتيح', pr2p: '2,000 دج', pr2: '20 مفتاحًا، أي 100 دج عن كل نسخة مباعة.', pr3h: 'تطبيق القارئ', pr3p: 'مجاني', pr3: 'يدفع القارئ ثمن الكتاب للمؤلّف فقط.',
+ prRules: 'القارئ الذي يغيّر حاسوبه يحصل على مفتاح بديل واحد مجانًا. نسخ الإهداء والمراجعة تُحتسب مفتاحًا.', prBuy: 'لشراء الرخصة أو الحزم:',
  iH: 'التثبيت', iLead: 'لا يوجد برنامج تثبيت بعد. التطبيق يأتي في ملف مضغوط.', i1: 'نزِّل الملف المضغوط (zip).', i2: 'انقر عليه بالزر الأيمن واختر «استخراج الكل».', i3: 'افتح المجلد المستخرَج وانقر مرتين على ملف ‎.exe.',
  iWarn: 'قد يعرض ويندوز رسالة «حماية ويندوز لحاسوبك» عند أول تشغيل، لأن التطبيق غير موقَّع بعد. انقر على «مزيد من المعلومات» ثم «تشغيل على أي حال».', contact: 'للتواصل: ' },
 fr: { dir: 'ltr',
  h1: 'Vendez votre livre directement, protégé.', sub: 'A-NADIR Publications donne à l’auteur une application qui verrouille son livre PDF. L’auteur envoie le fichier verrouillé à qui il veut ; il ne s’ouvre qu’avec une clé propre au PC de l’acheteur.',
- dlPub: 'Télécharger l’application Éditeur', dlPubSub: 'Pour auteurs et éditeurs · activation requise', dlRead: 'Télécharger l’application Lecteur', dlReadSub: 'Pour les lecteurs · gratuite', req: 'Windows 10 ou 11, 64 bits. Interface en arabe, français et anglais.',
+ dlPub: 'Télécharger l’application Éditeur', dlPubSub: 'Pour les auteurs · licence 10 000 DA, 30 clés incluses', dlRead: 'Télécharger l’application Lecteur', dlReadSub: 'Pour les lecteurs · gratuite', req: 'Windows 10 ou 11, 64 bits. Interface en arabe, français et anglais.',
  howH: 'Comment ça marche', howLead: 'Trois acteurs, quelques étapes chacun.',
- aH: 'L’auteur', aWho: 'Application A-NADIR Publisher', a1: 'Téléchargez l’application Éditeur et demandez son activation à A-NADIR Publications (activation pour un PC).', a2: 'Choisissez le PDF de votre livre. L’application le vérifie puis le transforme en fichier de livre verrouillé (.pbook).', a3: 'Envoyez le fichier verrouillé à vos acheteurs ou mettez-le sur votre site.', a4: 'Indiquez dans vos informations le mode de paiement souhaité. Le lecteur le voit sur le livre verrouillé.',
- rH: 'Le lecteur', rWho: 'Application A-NADIR Reader', r1: 'Téléchargez l’application Lecteur, gratuite.', r2: 'Ajoutez le fichier de livre reçu. Il apparaît verrouillé, avec sa couverture et le mode de paiement.', r3: 'Payez le livre, puis envoyez la « demande de clé » de l’application à A-NADIR Publications.', r4: 'Collez la clé reçue et lisez.',
- nH: 'A-NADIR Publications', nWho: 'Activation et clés', n1: 'Active l’application Éditeur de chaque auteur, sur son PC.', n2: 'Reçoit la demande de clé de l’acheteur et délivre une clé qui fonctionne uniquement sur son PC.', n3: 'Enregistre chaque clé délivrée : livre, acheteur, date.',
+ aH: 'L’auteur', aWho: 'Application A-NADIR Publisher', a1: 'Téléchargez l’application Éditeur et achetez la licence auprès d’A-NADIR Publications. Vous recevez un code d’activation pour votre PC.', a2: 'Choisissez le PDF de votre livre. L’application le vérifie puis le transforme en fichier de livre verrouillé (.pbook).', a3: 'Envoyez le fichier verrouillé à vos acheteurs ou mettez-le sur votre site.', a4: 'Le lecteur vous paie directement, par le moyen que vous indiquez, puis vous envoie une demande de clé.', a5: 'Envoyez la commande à A-NADIR Publications depuis l’application, recevez la clé et transmettez-la au lecteur.',
+ rH: 'Le lecteur', rWho: 'Application A-NADIR Reader', r1: 'Téléchargez l’application Lecteur, gratuite.', r2: 'Ajoutez le fichier de livre reçu. Il apparaît verrouillé, avec sa couverture et le mode de paiement.', r3: 'Payez le livre à l’auteur, puis envoyez-lui la « demande de clé » de l’application.', r4: 'Collez la clé envoyée par l’auteur et lisez.',
+ nH: 'A-NADIR Publications', nWho: 'Activation et clés', n1: 'Active l’application Éditeur de chaque auteur, sur son PC.', n2: 'Reçoit la commande de l’auteur et délivre une clé qui fonctionne uniquement sur le PC du lecteur.', n3: 'Enregistre chaque clé délivrée : livre, acheteur, date.',
  pH: 'Ce que fait la protection', pLead: 'L’objectif : empêcher la copie facile et rattacher chaque exemplaire à son acheteur.',
  f1h: 'Fichier chiffré', f1: 'Le fichier verrouillé n’est pas un PDF. Aucun autre logiciel ne l’ouvre.', f2h: 'Une clé pour un PC', f2: 'Une clé transmise à un ami ne fonctionne pas sur son PC.', f3h: 'Nom de l’acheteur sur chaque page', f3: 'L’e-mail de l’acheteur et le numéro de clé figurent sur les pages de son exemplaire.', f4h: 'Ni impression ni copie', f4: 'L’application Lecteur n’imprime pas, ne copie pas, n’enregistre pas, et est exclue des captures d’écran de Windows.',
  limit: 'Aucune protection n’est absolue : on peut toujours photographier un écran avec un téléphone. Ce que nous offrons : une protection raisonnable et la traçabilité d’un exemplaire qui fuit.',
+ prH: 'Tarifs', prLead: 'Les deux applications se téléchargent gratuitement. L’auteur paie la licence une fois, puis un montant fixe par exemplaire vendu, quel que soit le prix de son livre.',
+ pr1h: 'Licence Éditeur', pr1p: '10 000 DA', pr1: 'Payée une fois, pour un PC, avec 30 clés de lecteur incluses.', pr2h: 'Pack de clés', pr2p: '2 000 DA', pr2: '20 clés, soit 100 DA par exemplaire vendu.', pr3h: 'Application Lecteur', pr3p: 'Gratuite', pr3: 'Le lecteur paie uniquement le livre, à l’auteur.',
+ prRules: 'Un lecteur qui change de PC a droit à une clé de remplacement gratuite. Les exemplaires offerts ou de presse comptent pour une clé.', prBuy: 'Pour acheter la licence ou des packs :',
  iH: 'Installation', iLead: 'Il n’y a pas encore d’installateur. L’application est fournie dans un fichier zip.', i1: 'Téléchargez le fichier zip.', i2: 'Clic droit sur le fichier, puis « Extraire tout ».', i3: 'Ouvrez le dossier extrait et double-cliquez sur le fichier .exe.',
  iWarn: 'Windows peut afficher « Windows a protégé votre ordinateur » au premier lancement, car l’application n’est pas encore signée. Cliquez sur « Informations complémentaires » puis « Exécuter quand même ».', contact: 'Contact : ' },
 en: { dir: 'ltr',
  h1: 'Sell your book directly, protected.', sub: 'A-NADIR Publications gives the author an app that locks a PDF book. The author sends the locked file to anyone; it opens only with a key made for the buyer’s own PC.',
- dlPub: 'Download the Publisher app', dlPubSub: 'For authors and publishers · activation required', dlRead: 'Download the Reader app', dlReadSub: 'For readers · free', req: 'Windows 10 or 11, 64-bit. Interface in Arabic, French and English.',
+ dlPub: 'Download the Publisher app', dlPubSub: 'For authors · licence 10,000 DA, 30 keys included', dlRead: 'Download the Reader app', dlReadSub: 'For readers · free', req: 'Windows 10 or 11, 64-bit. Interface in Arabic, French and English.',
  howH: 'How it works', howLead: 'Three parties, a few steps each.',
- aH: 'The author', aWho: 'A-NADIR Publisher app', a1: 'Download the Publisher app and ask A-NADIR Publications to activate it (one PC per activation).', a2: 'Choose your book’s PDF. The app checks it, then turns it into a locked book file (.pbook).', a3: 'Send the locked file to your buyers or put it on your website.', a4: 'Write how you want to be paid in your details. The reader sees it on the locked book.',
- rH: 'The reader', rWho: 'A-NADIR Reader app', r1: 'Download the free Reader app.', r2: 'Add the book file you received. It shows as locked, with its cover and how to pay.', r3: 'Pay for the book, then send the “key request” from the app to A-NADIR Publications.', r4: 'Paste the key you receive and read.',
- nH: 'A-NADIR Publications', nWho: 'Activation and keys', n1: 'Activates each author’s Publisher app on that author’s PC.', n2: 'Receives the buyer’s key request and issues a key that works on that buyer’s PC only.', n3: 'Records every key issued: book, buyer, date.',
+ aH: 'The author', aWho: 'A-NADIR Publisher app', a1: 'Download the Publisher app and buy the licence from A-NADIR Publications. You receive an activation code for your PC.', a2: 'Choose your book’s PDF. The app checks it, then turns it into a locked book file (.pbook).', a3: 'Send the locked file to your buyers or put it on your website.', a4: 'The reader pays you directly, by the means you choose, then sends you a key request.', a5: 'Send the order to A-NADIR Publications from the app, receive the key and forward it to the reader.',
+ rH: 'The reader', rWho: 'A-NADIR Reader app', r1: 'Download the free Reader app.', r2: 'Add the book file you received. It shows as locked, with its cover and how to pay.', r3: 'Pay the author for the book, then send the author the “key request” from the app.', r4: 'Paste the key the author sends you and read.',
+ nH: 'A-NADIR Publications', nWho: 'Activation and keys', n1: 'Activates each author’s Publisher app on that author’s PC.', n2: 'Receives the author’s order and issues a key that works on the reader’s PC only.', n3: 'Records every key issued: book, buyer, date.',
  pH: 'What the protection does', pLead: 'The aim is to stop easy copying and tie every copy to its buyer.',
  f1h: 'Encrypted file', f1: 'The locked file is not a PDF. No other software opens it.', f2h: 'One key, one PC', f2: 'A key passed to a friend does not work on the friend’s PC.', f3h: 'Buyer’s name on every page', f3: 'The buyer’s email and key number appear on the pages of their copy.', f4h: 'No print, no copy', f4: 'The Reader app does not print, copy or save, and is excluded from Windows screenshots.',
  limit: 'No protection is absolute: a screen can always be photographed with a phone. What we offer is reasonable protection and a way to trace a leaked copy.',
+ prH: 'Prices', prLead: 'Both apps are free to download. The author pays for the licence once, then a fixed amount per copy sold, whatever the price of the book.',
+ pr1h: 'Publisher licence', pr1p: '10,000 DA', pr1: 'Paid once, for one PC, with 30 reader keys included.', pr2h: 'Key pack', pr2p: '2,000 DA', pr2: '20 keys, which is 100 DA per copy sold.', pr3h: 'Reader app', pr3p: 'Free', pr3: 'The reader pays only for the book, to the author.',
+ prRules: 'A reader who changes PC gets one replacement key free. Gift and review copies count as a key.', prBuy: 'To buy the licence or packs:',
  iH: 'Installation', iLead: 'There is no installer yet. The app comes as a zip file.', i1: 'Download the zip file.', i2: 'Right-click it and choose “Extract all”.', i3: 'Open the extracted folder and double-click the .exe file.',
  iWarn: 'Windows may show “Windows protected your PC” at first start, because the app is not signed yet. Click “More info”, then “Run anyway”.', contact: 'Contact: ' } };
 function setLang(l) {
