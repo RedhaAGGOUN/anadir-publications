@@ -29,7 +29,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:18px 0;flex-wrap:wra
 .rule{width:120px;height:4px;background:var(--gold);margin:0 0 28px}
 .cta{display:flex;gap:16px;flex-wrap:wrap}
 .btn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;padding:16px 26px;border-radius:12px;min-width:250px;border:2px solid var(--gold)}
-.btn b{font-size:18px}.btn span{font-size:13.5px}
+.btn{position:relative;padding-inline-start:84px}.btn img{position:absolute;inset-inline-start:18px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:12px;box-shadow:0 2px 8px #0005}.btn b{font-size:18px}.btn span{font-size:13.5px}
 .btn.gold{background:var(--gold);color:#1b2a4a}.btn.gold:hover{background:#edb843}
 .btn.line{color:#fff}.btn.line:hover{background:#ffffff14}
 .hero small{display:block;margin-top:18px;color:#c3cbe0;font-size:14px}
@@ -66,8 +66,8 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
   <h1 data-t="h1"></h1><div class="rule"></div>
   <p data-t="sub"></p>
   <div class="cta">
-    <a class="btn gold" href="https://github.com/RedhaAGGOUN/anadir-publications/releases/latest/download/ANADIR-Publisher-Setup.exe"><b data-t="dlPub"></b><span data-t="dlPubSub"></span></a>
-    <a class="btn line" href="https://github.com/RedhaAGGOUN/anadir-publications/releases/latest/download/ANADIR-Reader-Setup.exe"><b data-t="dlRead"></b><span data-t="dlReadSub"></span></a>
+    <a class="btn gold" href="https://github.com/RedhaAGGOUN/anadir-publications/releases/latest/download/ANADIR-Publisher-Setup.exe"><img src="icon-publisher.png" alt=""><b data-t="dlPub"></b><span data-t="dlPubSub"></span></a>
+    <a class="btn line" href="https://github.com/RedhaAGGOUN/anadir-publications/releases/latest/download/ANADIR-Reader-Setup.exe"><img src="icon-reader.png" alt=""><b data-t="dlRead"></b><span data-t="dlReadSub"></span></a>
   </div>
   <small data-t="req"></small>
 </div></div>
