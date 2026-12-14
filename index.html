@@ -120,10 +120,13 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
 .cmpc.new{border-color:var(--gold);background:#e0a5261f}.cmpc.new li::before{content:"✓";color:var(--gold)}.cmpc.new li{font-weight:600}
 .adsub{margin:24px auto 24px!important;max-width:44em!important}.adhero .cta{justify-content:center;text-align:start}
 @media(max-width:700px){.cmp{grid-template-columns:1fr}.adhero{padding:30px 0 44px}}
+.topbar{position:sticky;top:0;z-index:60;background:#fffffff2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 14px #1b2a4a1f}
+@media(max-width:760px){.topbar header.top{padding:8px 0;gap:6px 10px}.topbar .brand img{width:34px;height:34px}.topbar .brand .ar{font-size:20px}.topbar .brand .lat{display:none}.topbar .langs button{min-height:36px;padding:5px 11px}.topbar .tabs a{padding:5px 11px}}
+html{scroll-padding-top:96px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="topbar"><div class="wrap">
 <header class="top">
   <div class="brand"><img src="icon.png" alt="">
     <div><div class="ar" lang="ar">النذير للنشر</div><div class="lat">A-NADIR PUBLICATIONS</div></div></div>
@@ -132,7 +135,7 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
     <button type="button" data-lang="ar">العربية</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="en">English</button>
   </div>
 </header>
-</div>
+</div></div>
 
 <div class="hero adhero"><div class="wrap">
   <div class="adtop">

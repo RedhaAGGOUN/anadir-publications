@@ -72,10 +72,13 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
 .bgrid.five{grid-template-columns:repeat(5,1fr);gap:16px}.bgrid.five .bcard{padding:14px}.bgrid.five h3{font-size:15.5px}@media(max-width:1000px){.bgrid.five{grid-template-columns:repeat(2,1fr)}}
 .bkl{color:inherit;text-decoration:none}.bkl:hover{text-decoration:underline}.bksum{display:block;font-weight:600;font-size:14.5px;color:#9a6f0b;text-decoration:none;margin:-4px 0 2px}.bksum:hover{text-decoration:underline}
 .tabs a.on{background:var(--ink);color:#fff}.teaser{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}.teaser a.tc img{width:150px;height:auto;border-radius:8px;box-shadow:0 8px 22px #0003;display:block}.teaser .go{display:inline-block;padding:13px 22px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;margin-inline-start:10px}
+.topbar{position:sticky;top:0;z-index:60;background:#fffffff2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 14px #1b2a4a1f}
+@media(max-width:760px){.topbar header.top{padding:8px 0;gap:6px 10px}.topbar .brand img{width:34px;height:34px}.topbar .brand .ar{font-size:20px}.topbar .brand .lat{display:none}.topbar .langs button{min-height:36px;padding:5px 11px}.topbar .tabs a{padding:5px 11px}}
+html{scroll-padding-top:96px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="topbar"><div class="wrap">
 <header class="top">
   <a class="brand" href="./" style="text-decoration:none;color:inherit"><img src="icon.png" alt="">
     <div><div class="ar" lang="ar">النذير للنشر</div><div class="lat">A-NADIR PUBLICATIONS</div></div></a>
@@ -84,7 +87,7 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
     <button type="button" data-lang="ar">العربية</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="en">English</button>
   </div>
 </header>
-</div>
+</div></div>
 
 <section id="books" class="alt" style="min-height:70vh"><div class="wrap">
   <h2 data-t="bkH"></h2><p class="lead" data-t="bkLead"></p>
