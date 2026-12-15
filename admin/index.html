@@ -27,6 +27,10 @@ const kv=(k,v)=>{const d=el('div','kv');d.append(el('b',null,k+': '));const s=el
 const MAIL={ar:n=>['النذير للنشر: تمّت الموافقة على طلبك','مرحبًا '+n+'،\n\nتمّت الموافقة على طلبك في النذير للنشر. هذا رابطك الشخصي إلى مساحتك، حيث تضيف غلاف كتابك وملخّصه وسعره:\n\n{link}\n\nاحتفظ بهذا الرابط لنفسك ولا تشاركه.\n\nالنذير للنشر\nhttps://a-nadir.com'],
 fr:n=>['A-NADIR Publications : votre demande est acceptée','Bonjour '+n+',\n\nVotre demande auprès d’A-NADIR Publications est acceptée. Voici votre lien personnel vers votre espace, où vous ajoutez la couverture, le résumé et le prix de votre livre :\n\n{link}\n\nGardez ce lien pour vous et ne le partagez pas.\n\nA-NADIR Publications\nhttps://a-nadir.com'],
 en:n=>['A-NADIR Publications: your request is approved','Hello '+n+',\n\nYour request to A-NADIR Publications is approved. Here is your personal link to your space, where you add your book’s cover, summary and price:\n\n{link}\n\nKeep this link to yourself and do not share it.\n\nA-NADIR Publications\nhttps://a-nadir.com']};
+const HELLO={ar:(n,b)=>['النذير للنشر: بخصوص طلبك','مرحبًا '+n+'،\n\nوصلنا طلبك للانضمام إلى النذير للنشر'+(b?' بخصوص كتابك «'+b+'»':'')+'، وشكرًا على ثقتك.\n\n\n\nالنذير للنشر\nhttps://a-nadir.com'],
+fr:(n,b)=>['A-NADIR Publications : votre demande','Bonjour '+n+',\n\nNous avons bien reçu votre demande auprès d’A-NADIR Publications'+(b?' pour votre livre « '+b+' »':'')+', et nous vous remercions de votre confiance.\n\n\n\nA-NADIR Publications\nhttps://a-nadir.com'],
+en:(n,b)=>['A-NADIR Publications: your request','Hello '+n+',\n\nWe received your request to join A-NADIR Publications'+(b?' for your book "'+b+'"':'')+', and we thank you for your trust.\n\n\n\nA-NADIR Publications\nhttps://a-nadir.com']};
+function replyLink(a){const [sub,body]=(HELLO[a.lang]||HELLO.ar)(a.name,a.book_title),l=el('a','go','Reply by email');l.style.marginTop='4px';l.href='mailto:'+a.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);return l}
 function linkBox(j){const box=el('div','linkbox');box.append(el('b',null,'Personal link for '+j.name+' (shown once, send it now):'),el('code',null,j.link));
   const [sub,body]=(MAIL[j.lang]||MAIL.ar)(j.name),a=el('a','go','Email it to the author');a.style.marginTop='4px';a.href='mailto:'+j.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body.replace('{link}',j.link));
   const c=btn('Copy link','',async()=>{await navigator.clipboard.writeText(j.link);c.textContent='Copied'});const row=el('div','acts');row.append(a,c);box.append(row);return box}
@@ -35,7 +39,7 @@ function authorItem(a){const it=el('div','item'),h=el('h3',null,a.name);h.dir='a
   if(a.status!=='approved')acts.append(btn('Approve','yes',async()=>{const j=await post('author',{id:a.id,action:'approve'});a.status='approved';it.append(linkBox(j));acts.remove()}));
   else acts.append(btn('New personal link','',async()=>{it.append(linkBox(await post('author',{id:a.id,action:'new-link'})))}));
   if(a.status!=='rejected')acts.append(btn(a.status==='approved'?'Suspend author':'Refuse','no',async()=>{if(!confirm(a.status==='approved'?'Suspend this author? Their link stops working and their books are hidden.':'Refuse this request?'))return;await post('author',{id:a.id,action:'reject'});await load()}));
-  it.append(acts);return it}
+  acts.append(replyLink(a));it.append(acts);return it}
 function bookItem(b){const it=el('div','item bk'),img=el('img');img.alt='';if(b.has_cover)img.src='../api/admin/cover/'+b.id;const d=el('div');d.style.flex='1';const h=el('h3',null,b.title);h.dir='auto';
   d.append(h,el('span','pill '+b.status,b.status),kv('Author',b.author_name+' · '+b.author_email),kv('Price',b.price_da+' DA'),kv('Language',b.lang),kv('Readers contact',b.contact_type+': '+b.contact_value),kv('Updated',when(b.updated_at)));
   const s=el('p',null,b.summary);s.dir='auto';s.style.whiteSpace='pre-wrap';d.append(s);if(b.note)d.append(kv('Your note',b.note));
