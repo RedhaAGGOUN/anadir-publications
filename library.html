@@ -75,8 +75,32 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
 @media(max-width:760px){.topbar header.top{padding:8px 0;gap:6px 10px}.topbar .brand img{width:34px;height:34px}.topbar .brand .ar{font-size:20px}.topbar .brand .lat{display:none}.topbar .langs button{min-height:36px;padding:5px 11px}.topbar .tabs a{padding:5px 11px}}
 html{scroll-padding-top:96px}
 </style>
+<script>try{if(sessionStorage.getItem('anadir-splash'))document.documentElement.className+=' nosplash'}catch(e){}</script>
+<style>
+#splash{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(900px 640px at 50% 42%,#24376b 0%,#131d3a 55%,#0b1226 100%);animation:spout .7s ease 3.6s forwards;cursor:pointer;padding:20px}
+.nosplash #splash{display:none}
+@keyframes spout{to{opacity:0;visibility:hidden}}@keyframes sppop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}@keyframes spup{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes spln{to{width:min(300px,60vw)}}
+#splash img{width:clamp(96px,16vw,150px);height:auto;border-radius:24%;box-shadow:0 16px 50px #000a;animation:sppop .9s cubic-bezier(.2,1.5,.4,1) .1s both}
+#splash .sn{font:700 clamp(40px,8vw,76px)/1.3 "Reem Kufi",sans-serif;margin-top:14px;animation:spup .7s ease-out .5s both}
+#splash .sl{font:600 clamp(13px,2.4vw,22px) "Space Grotesk",sans-serif;letter-spacing:.34em;color:#c9d2ea;animation:spup .7s ease-out .7s both}
+#splash i{display:block;width:0;height:2px;background:#f5b82e;margin:24px auto 12px;animation:spln .8s ease-out 1.1s both}
+#splash .sa,.slogan-ar{font-family:"Amiri","Noto Sans Arabic",serif;font-weight:700;color:#f5b82e;direction:rtl}
+#splash .sa{font-size:clamp(28px,6vw,54px);line-height:1.7;animation:spup .9s ease-out 1.3s both}
+#splash .st{font:500 clamp(14px,2.6vw,22px) "Space Grotesk",sans-serif;color:#dfe5f5;min-height:1.5em;animation:spup .8s ease-out 1.7s both}
+.slogan{margin-bottom:10px}.slogan-ar{font-size:24px;line-height:1.8}.slogan-tr{font-size:13.5px;color:#c3cbe0}
+@media(prefers-reduced-motion:reduce){#splash,#splash *{animation-duration:.01s!important;animation-delay:0s!important}#splash{animation:spout .3s ease 1.8s forwards!important}}
+</style>
 </head>
 <body>
+<div id="splash"><div><img src="icon-admin.png" alt=""><div class="sn" lang="ar">النذير للنشر</div><div class="sl">A-NADIR PUBLICATIONS</div><i></i><div class="sa" lang="ar">﴿ نٓ وَالْقَلَمِ وَمَا يَسْطُرُونَ ﴾</div><div class="st slogan-trx"></div></div></div>
+<script>(function(){var T={ar:'',fr:'« Noûn. Par le calame et ce qu’ils écrivent. »',en:'“Nūn. By the pen and what they write.”'};
+function upd(){var l=document.documentElement.lang||'ar';var e=document.querySelectorAll('.slogan-trx');for(var i=0;i<e.length;i++)e[i].textContent=T[l]||''}
+try{var s=localStorage.getItem('anadir-lang');if(s&&T[s]!==undefined)document.querySelector('#splash .st').textContent=T[s]}catch(e){}
+new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});document.addEventListener('DOMContentLoaded',upd);
+var sp=document.getElementById('splash');function done(){sp.style.display='none'}
+sp.addEventListener('click',done);sp.addEventListener('animationend',function(e){if(e.animationName==='spout')done()});
+try{sessionStorage.setItem('anadir-splash','1')}catch(e){}})();</script>
+
 <div class="topbar"><div class="wrap">
 <header class="top">
   <a class="brand" href="./" style="text-decoration:none;color:inherit"><img src="icon.png" alt="">
@@ -140,7 +164,7 @@ html{scroll-padding-top:96px}
       <div class="tags"><span class="tg" data-t="csSoon"></span></div></div>
   </div>
 </div></section>
-<footer><div class="wrap"><div id="contact-line"></div><div>© 2026 النذير للنشر · A-NADIR Publications</div></div></footer>
+<footer><div class="wrap"><div class="slogan"><div class="slogan-ar" lang="ar">﴿ نٓ وَالْقَلَمِ وَمَا يَسْطُرُونَ ﴾</div><div class="slogan-tr slogan-trx"></div></div><div id="contact-line"></div><div>© 2026 النذير للنشر · A-NADIR Publications</div></div></footer>
 
 <script>
 const CONTACT = "contact@a-nadir.com";
