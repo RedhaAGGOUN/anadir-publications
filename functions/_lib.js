@@ -1,0 +1,64 @@
+// Shared helpers for the A-NADIR store API (Cloudflare Pages Functions + D1 binding "DB").
+export const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+export const bad = (msg, status = 400) => json({ error: msg }, status);
+export const now = () => new Date().toISOString();
+export const uid = () => crypto.randomUUID();
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+export const newToken = () => b64u(crypto.getRandomValues(new Uint8Array(32)));
+export async function sha256(text) { return b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))); }
+export const clean = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, max) : '');
+export const isEmail = (v) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(v);
+
+let ready = false;
+export async function db(env) {
+  if (!env.DB) throw new Error('no-db');
+  if (!ready) {
+    await env.DB.batch([
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS authors (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, book_title TEXT, about TEXT, lang TEXT, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL, decided_at TEXT, token_hash TEXT, ip_hash TEXT)`),
+      env.DB.prepare(`CREATE INDEX IF NOT EXISTS authors_email ON authors(email)`),
+      env.DB.prepare(`CREATE INDEX IF NOT EXISTS authors_token ON authors(token_hash)`),
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS books (id TEXT PRIMARY KEY, author_id TEXT NOT NULL, title TEXT NOT NULL, summary TEXT NOT NULL, price_da INTEGER NOT NULL, lang TEXT, contact_type TEXT NOT NULL, contact_value TEXT NOT NULL, cover BLOB, cover_type TEXT, status TEXT NOT NULL DEFAULT 'pending', note TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`),
+      env.DB.prepare(`CREATE INDEX IF NOT EXISTS books_status ON books(status)`),
+    ]);
+    ready = true;
+  }
+  return env.DB;
+}
+
+// ---- admin identity: a Cloudflare Access login is required; nothing else opens the console ----
+let certCache = { at: 0, keys: [] };
+async function accessKeys(team) {
+  if (Date.now() - certCache.at < 3600e3 && certCache.keys.length) return certCache.keys;
+  const r = await fetch(`https://${team}.cloudflareaccess.com/cdn-cgi/access/certs`);
+  const j = await r.json();
+  certCache = { at: Date.now(), keys: j.keys || [] };
+  return certCache.keys;
+}
+export async function adminEmail(request, env) {
+  if (env.LOCAL_DEV_ADMIN === 'yes-local-only' && new URL(request.url).hostname === 'localhost') return 'local@test';
+  const team = env.ACCESS_TEAM, aud = env.ACCESS_AUD, allowed = (env.ADMIN_EMAILS || '').toLowerCase().split(',').map((s) => s.trim()).filter(Boolean);
+  if (!team || !aud || !allowed.length) return null;
+  const jwt = request.headers.get('Cf-Access-Jwt-Assertion');
+  if (!jwt) return null;
+  try {
+    const [h, p, s] = jwt.split('.');
+    const head = JSON.parse(new TextDecoder().decode(unb64u(h))), body = JSON.parse(new TextDecoder().decode(unb64u(p)));
+    if (head.alg !== 'RS256') return null;
+    const jwk = (await accessKeys(team)).find((k) => k.kid === head.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, unb64u(s), new TextEncoder().encode(h + '.' + p));
+    const auds = Array.isArray(body.aud) ? body.aud : [body.aud];
+    if (!ok || !auds.includes(aud) || body.exp * 1000 < Date.now() || body.iss !== `https://${team}.cloudflareaccess.com`) return null;
+    const email = String(body.email || '').toLowerCase();
+    return allowed.includes(email) ? email : null;
+  } catch (e) { return null; }
+}
+export async function authorFromToken(request, env) {
+  const t = request.headers.get('x-author-token') || '';
+  if (t.length < 40 || t.length > 60) return null;
+  const d = await db(env);
+  return await d.prepare(`SELECT id, name, email, status FROM authors WHERE token_hash = ? AND status = 'approved'`).bind(await sha256(t)).first();
+}
+export const ipHash = async (request) => (await sha256('anadir|' + (request.headers.get('cf-connecting-ip') || 'x'))).slice(0, 22);

@@ -1,0 +1,16 @@
+# Cloudflare Pages configuration for a-nadir.com (static site + store API in /functions)
+name = "anadir-publications"
+pages_build_output_dir = "."
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "anadir-store"
+database_id = "b142f98a-f427-4d92-bbfc-c13a77bc6d7c"
+
+[vars]
+# The admin console opens only to these addresses, after a Cloudflare Access sign-in.
+ADMIN_EMAILS = "aggoun.r.c@gmail.com,anadir.publications@gmail.com"
+# Filled in once Cloudflare Access is set up; while empty, the console stays locked for everyone.
+ACCESS_TEAM = ""
+ACCESS_AUD = ""

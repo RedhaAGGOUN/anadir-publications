@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>النذير للنشر · مساحة المؤلّف</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../store.css">
+</head><body>
+<div class="top"><img src="../icon-admin.png" alt=""><b>النذير للنشر</b>
+<div class="langs"><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button></div></div>
+<main>
+<h1 data-t="h1"></h1>
+<div id="gate" class="msg err" hidden data-t="gate"></div>
+<div id="app" hidden>
+  <p><span data-t="hello"></span> <b id="who"></b>. <span data-t="intro"></span></p>
+  <h2 data-t="mine"></h2><div id="list"></div>
+  <h2 id="ftitle" data-t="add"></h2>
+  <div class="card"><form id="f" novalidate>
+    <label for="title" data-t="title"></label><input id="title" maxlength="200">
+    <label for="summary" data-t="summary"></label><textarea id="summary" maxlength="3000"></textarea>
+    <div class="row"><div><label for="price" data-t="price"></label><input id="price" type="number" min="0" max="100000" step="10" dir="ltr"></div>
+    <div><label for="blang" data-t="blang"></label><select id="blang"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option><option value="other">…</option></select></div></div>
+    <div class="row"><div><label for="ctype" data-t="ctype"></label><select id="ctype"><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select></div>
+    <div><label for="cval" data-t="cval"></label><input id="cval" dir="ltr" maxlength="254"></div></div>
+    <label for="cover" data-t="cover"></label><input id="cover" type="file" accept="image/*">
+    <div class="bk" style="margin-top:12px"><img id="prev" alt="" hidden></div>
+    <div id="msg"></div>
+    <button class="go" id="send" data-t="send"></button> <button type="button" class="alt" id="cancel" hidden data-t="cancel"></button>
+  </form></div>
+  <p class="muted" data-t="manu"></p>
+</div>
+</main>
+<script>
+const T={
+ar:{h1:'مساحة المؤلّف',gate:'هذا الرابط غير صالح أو أُلغي. اطلب رابطًا جديدًا من النذير للنشر: contact@a-nadir.com',hello:'مرحبًا',intro:'هنا تضيف صفحة كتابك. تظهر في المتجر بعد مراجعتنا.',mine:'كتبك',none:'لم تُضف كتابًا بعد.',add:'أضف كتابًا',edit:'تعديل الكتاب',title:'عنوان الكتاب',summary:'الملخّص (20 حرفًا على الأقل)',price:'السعر للقارئ (دج)',blang:'لغة الكتاب',ctype:'كيف يتواصل معك القرّاء لطلب الرمز؟',cval:'رقم واتساب مع رمز البلد، أو البريد',cover:'صورة الغلاف',send:'أرسل للمراجعة',cancel:'إلغاء التعديل',manu:'أرسل ملف الكتاب نفسه (PDF أو Word) إلى manuscrits@a-nadir.com. لا يُنشر الملف؛ نشفّره ونعيده إليك.',ok:'وصلتنا صفحة كتابك. تظهر في المتجر بعد المراجعة.',missing:'اكتب العنوان وملخّصًا من 20 حرفًا على الأقل وسعرًا صحيحًا.',contact:'تحقّق من رقم واتساب (أرقام مع رمز البلد) أو من البريد.',needcover:'أضف صورة الغلاف.',fail:'تعذّر الإرسال. حاول مجدّدًا.',pending:'قيد المراجعة',approved:'منشور',rejected:'يحتاج تعديلًا',hidden:'مخفيّ',modify:'عدّل',note:'ملاحظة النذير:',da:'دج'},
+fr:{h1:'Espace auteur',gate:'Ce lien n’est pas valide ou a été annulé. Demandez un nouveau lien à A-NADIR Publications : contact@a-nadir.com',hello:'Bonjour',intro:'Ajoutez ici la page de votre livre. Elle apparaît dans la boutique après notre relecture.',mine:'Vos livres',none:'Vous n’avez pas encore ajouté de livre.',add:'Ajouter un livre',edit:'Modifier le livre',title:'Titre du livre',summary:'Résumé (20 caractères au moins)',price:'Prix pour le lecteur (DA)',blang:'Langue du livre',ctype:'Comment les lecteurs vous contactent-ils pour le code ?',cval:'Numéro WhatsApp avec indicatif, ou e-mail',cover:'Image de couverture',send:'Envoyer pour relecture',cancel:'Annuler la modification',manu:'Envoyez le fichier du livre (PDF ou Word) à manuscrits@a-nadir.com. Il n’est jamais publié ; nous le chiffrons et vous le renvoyons.',ok:'Votre page est bien arrivée. Elle apparaîtra dans la boutique après relecture.',missing:'Indiquez le titre, un résumé d’au moins 20 caractères et un prix valide.',contact:'Vérifiez le numéro WhatsApp (chiffres avec indicatif) ou l’e-mail.',needcover:'Ajoutez l’image de couverture.',fail:'Envoi impossible. Réessayez.',pending:'En relecture',approved:'Publié',rejected:'À corriger',hidden:'Masqué',modify:'Modifier',note:'Note d’A-NADIR :',da:'DA'},
+en:{h1:'Author space',gate:'This link is not valid or was cancelled. Ask A-NADIR Publications for a new one: contact@a-nadir.com',hello:'Hello',intro:'Add your book’s page here. It appears in the store after our review.',mine:'Your books',none:'You have not added a book yet.',add:'Add a book',edit:'Edit the book',title:'Book title',summary:'Summary (at least 20 characters)',price:'Price for the reader (DA)',blang:'Language of the book',ctype:'How do readers contact you for the code?',cval:'WhatsApp number with country code, or email',cover:'Cover image',send:'Send for review',cancel:'Cancel editing',manu:'Send the book file itself (PDF or Word) to manuscrits@a-nadir.com. It is never published; we encrypt it and send it back to you.',ok:'Your book page has arrived. It appears in the store after review.',missing:'Give the title, a summary of at least 20 characters and a valid price.',contact:'Check the WhatsApp number (digits with country code) or the email.',needcover:'Add the cover image.',fail:'Could not send. Please try again.',pending:'In review',approved:'Published',rejected:'Needs changes',hidden:'Hidden',modify:'Edit',note:'Note from A-NADIR:',da:'DA'}};
+let L='ar';try{const s=localStorage.getItem('anadir-lang');if(T[s])L=s}catch(e){}
+const $=id=>document.getElementById(id);let token='',books=[],editing='',coverData='';
+// the personal link carries the key after "#": it is never sent to the server in an address
+token=(location.hash||'').slice(1);try{if(token){sessionStorage.setItem('anadir-author',token);history.replaceState(null,'',location.pathname)}else token=sessionStorage.getItem('anadir-author')||''}catch(e){}
+const api=(p,o={})=>fetch('../api/author/'+p,{...o,headers:{'x-author-token':token,...(o.body?{'content-type':'application/json'}:{})}});
+function lang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));$('ftitle').textContent=T[l][editing?'edit':'add'];render();try{localStorage.setItem('anadir-lang',l)}catch(e){}}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>lang(b.dataset.l));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+async function coverUrl(id){try{const r=await fetch('../api/cover/'+id,{headers:{'x-author-token':token}});return r.ok?URL.createObjectURL(await r.blob()):''}catch(e){return ''}}
+function render(){const box=$('list');box.textContent='';if(!books.length){box.append(el('p','muted',T[L].none));return}
+  books.forEach(b=>{const c=el('div','card bk'),img=el('img');img.alt='';coverUrl(b.id).then(u=>{if(u)img.src=u});const d=el('div');
+    d.append(el('h3',null,b.title),el('span','pill '+b.status,T[L][b.status]||b.status),el('div','muted',b.price_da+' '+T[L].da));
+    if(b.note)d.append(el('div','muted',T[L].note+' '+b.note));
+    const m=el('button','alt',T[L].modify);m.type='button';m.style.marginTop='8px';m.onclick=()=>edit(b);d.append(m);c.append(img,d);box.append(c)})}
+function edit(b){editing=b.id;coverData='';$('title').value=b.title;$('summary').value=b.summary;$('price').value=b.price_da;$('blang').value=b.lang||'ar';$('ctype').value=b.contact_type;$('cval').value=b.contact_value;$('prev').hidden=true;$('cancel').hidden=false;$('ftitle').textContent=T[L].edit;$('ftitle').scrollIntoView({behavior:'smooth'})}
+function reset(){editing='';coverData='';$('f').reset();$('prev').hidden=true;$('cancel').hidden=true;$('ftitle').textContent=T[L].add}
+$('cancel').onclick=reset;
+$('cover').addEventListener('change',()=>{const f=$('cover').files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.85;do{coverData=c.toDataURL('image/jpeg',q);q-=.1}while(coverData.length>560000&&q>.3);$('prev').src=coverData;$('prev').hidden=false;URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)});
+const msg=(k,ok)=>{const m=$('msg');m.className='msg '+(ok?'ok':'err');m.textContent=T[L][k]};
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+  if(!$('title').value.trim()||$('summary').value.trim().length<20||$('price').value===''||+$('price').value<0)return msg('missing');
+  if(!editing&&!coverData)return msg('needcover');
+  $('send').disabled=true;
+  try{const r=await api('book',{method:'POST',body:JSON.stringify({id:editing,title:$('title').value,summary:$('summary').value,price_da:+$('price').value,lang:$('blang').value,contact_type:$('ctype').value,contact_value:$('cval').value,cover:coverData||undefined})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok){reset();msg('ok',true);await load()}else msg(j.error==='contact'?'contact':j.error==='cover'?'needcover':j.error==='missing'?'missing':'fail')}
+  catch(err){msg('fail')}$('send').disabled=false});
+async function load(){const r=await api('me');if(!r.ok)throw 0;const j=await r.json();$('who').textContent=j.name;books=j.books;render()}
+lang(L);
+(async()=>{try{if(!token)throw 0;await load();$('app').hidden=false}catch(e){try{sessionStorage.removeItem('anadir-author')}catch(x){}$('gate').hidden=false}})();
+</script></body></html>

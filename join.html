@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>النذير للنشر · انضمّ كمؤلّف</title>
+<meta name="description" content="A-NADIR Publications: ask to publish your e-book for zero dinar.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="store.css">
+</head><body>
+<div class="top"><img src="icon-admin.png" alt=""><b>النذير للنشر</b>
+<div class="langs"><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button></div>
+<a href="./" data-t="home"></a></div>
+<main>
+<h1 data-t="h1"></h1>
+<p data-t="intro"></p>
+<div class="card" id="formcard">
+<form id="f" novalidate>
+  <div class="row"><div><label for="name" data-t="name"></label><input id="name" autocomplete="name" maxlength="120" required></div>
+  <div><label for="email" data-t="email"></label><input id="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required></div></div>
+  <div class="row"><div><label for="phone" data-t="phone"></label><input id="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="40"></div>
+  <div><label for="book" data-t="book"></label><input id="book" maxlength="200" required></div></div>
+  <label for="about" data-t="about"></label><textarea id="about" maxlength="1500"></textarea>
+  <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="chk"><input id="agree" type="checkbox"><span data-t="agree"></span></label>
+  <div id="msg"></div>
+  <button class="go" id="send" data-t="send"></button>
+</form>
+</div>
+<p class="muted" data-t="after"></p>
+</main>
+<script>
+const T={
+ar:{home:'الرئيسية',h1:'انشر كتابك الإلكتروني بصفر دينار',intro:'املأ هذا الطلب القصير. نراجعه، وبعد الموافقة تصلك رسالة فيها رابط شخصي إلى مساحتك، حيث تضيف غلاف كتابك وملخّصه وسعره.',name:'الاسم الكامل',email:'البريد الإلكتروني',phone:'الهاتف أو واتساب (اختياري)',book:'عنوان الكتاب',about:'كلمة عن الكتاب (اختياري)',agree:'أوافق على شروط النذير للنشر، وعلى أن تُستعمل بياناتي لدراسة طلبي والتواصل معي فقط.',send:'أرسل الطلب',after:'لا تدفع شيئًا الآن. لا يُنشر أيّ شيء قبل موافقتك وموافقتنا.',ok:'وصلنا طلبك. سنراسلك على بريدك بعد المراجعة.',already:'لديك طلب مسجَّل بهذا البريد. سنراسلك قريبًا.',missing:'الرجاء كتابة الاسم وبريد صحيح وعنوان الكتاب.',needagree:'الرجاء الموافقة على الشروط.',slow:'طلبات كثيرة من هذا الجهاز. حاول بعد ساعة.',fail:'تعذّر الإرسال. حاول مجدّدًا بعد قليل.'},
+fr:{home:'Accueil',h1:'Publiez votre livre numérique à zéro dinar',intro:'Remplissez cette courte demande. Nous l’étudions et, après accord, vous recevez un message avec un lien personnel vers votre espace, où vous ajoutez la couverture, le résumé et le prix de votre livre.',name:'Nom complet',email:'Adresse e-mail',phone:'Téléphone ou WhatsApp (facultatif)',book:'Titre du livre',about:'Quelques mots sur le livre (facultatif)',agree:'J’accepte les conditions d’A-NADIR Publications et que mes données servent uniquement à étudier ma demande et à me contacter.',send:'Envoyer la demande',after:'Vous ne payez rien maintenant. Rien n’est publié sans votre accord et le nôtre.',ok:'Votre demande est bien arrivée. Nous vous écrirons après examen.',already:'Une demande existe déjà avec cette adresse. Nous vous écrirons bientôt.',missing:'Indiquez votre nom, une adresse e-mail valide et le titre du livre.',needagree:'Merci d’accepter les conditions.',slow:'Trop de demandes depuis cet appareil. Réessayez dans une heure.',fail:'Envoi impossible. Réessayez dans un instant.'},
+en:{home:'Home',h1:'Publish your e-book for zero dinar',intro:'Fill in this short request. We review it and, once approved, you receive a message with a personal link to your space, where you add your book’s cover, summary and price.',name:'Full name',email:'Email address',phone:'Phone or WhatsApp (optional)',book:'Book title',about:'A few words about the book (optional)',agree:'I accept A-NADIR Publications’ terms, and that my details are used only to review my request and contact me.',send:'Send the request',after:'You pay nothing now. Nothing is published without your approval and ours.',ok:'Your request has arrived. We will write to you after review.',already:'A request already exists for this address. We will write to you soon.',missing:'Please give your name, a valid email and the book title.',needagree:'Please accept the terms.',slow:'Too many requests from this device. Try again in an hour.',fail:'Could not send. Please try again shortly.'}};
+let L='ar';try{const s=localStorage.getItem('anadir-lang');if(T[s])L=s}catch(e){}
+function lang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('anadir-lang',l)}catch(e){}}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang(L);
+const $=id=>document.getElementById(id),msg=(k,ok)=>{const m=$('msg');m.className='msg '+(ok?'ok':'err');m.textContent=T[L][k]};
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+  if(!$('name').value.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())||!$('book').value.trim())return msg('missing');
+  if(!$('agree').checked)return msg('needagree');
+  $('send').disabled=true;
+  try{const r=await fetch('api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('name').value,email:$('email').value,phone:$('phone').value,book_title:$('book').value,about:$('about').value,website:$('website').value,agree:true,lang:L})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok){msg(j.already?'already':'ok',true);$('f').querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true)}
+    else{msg(r.status===429?'slow':j.error==='missing'?'missing':'fail');$('send').disabled=false}
+  }catch(err){msg('fail');$('send').disabled=false}});
+</script></body></html>

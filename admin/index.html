@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>A-NADIR · Admin console</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../store.css">
+<style>main{max-width:980px}.grid{display:grid;gap:12px}.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.item h3{margin:0;font-size:18px}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.kv{font-size:15px;color:var(--muted)}.kv b{color:var(--ink)}.linkbox{background:#fffbe9;border:1px solid var(--gold);border-radius:12px;padding:12px;margin-top:10px;font-size:14.5px}.linkbox code{display:block;word-break:break-all;direction:ltr;margin:6px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.tabs button{border:1px solid #c3cbe0;background:#fff;border-radius:99px;padding:6px 16px;font:inherit;cursor:pointer}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.count{font-weight:700;color:var(--gold)}[dir=auto]{unicode-bidi:plaintext}</style>
+</head><body>
+<div class="top"><img src="../icon-admin.png" alt=""><b>A-NADIR · Admin console</b><a href="../">View site</a></div>
+<main>
+<div id="gate" class="msg err" hidden>This console is not open to you. It needs an administrator sign-in.</div>
+<div id="app" hidden>
+  <p class="muted">Signed in as <b id="who"></b>. Nothing reaches the store without your approval here.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="list"></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let data={authors:[],books:[]},tab='authors-pending';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(label,cls,fn)=>{const b=el('button','alt '+(cls||''),label);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){alertBox('That did not work. Reload and try again.')}b.disabled=false};return b};
+function alertBox(t){const m=el('div','msg err',t);$('list').prepend(m);setTimeout(()=>m.remove(),6000)}
+const post=async(p,body)=>{const r=await fetch('../api/admin/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0;return r.json()};
+const when=s=>s?new Date(s).toLocaleString():'';
+const kv=(k,v)=>{const d=el('div','kv');d.append(el('b',null,k+': '));const s=el('span',null,v||'—');s.dir='auto';d.append(s);return d};
+const MAIL={ar:n=>['النذير للنشر: تمّت الموافقة على طلبك','مرحبًا '+n+'،\n\nتمّت الموافقة على طلبك في النذير للنشر. هذا رابطك الشخصي إلى مساحتك، حيث تضيف غلاف كتابك وملخّصه وسعره:\n\n{link}\n\nاحتفظ بهذا الرابط لنفسك ولا تشاركه.\n\nالنذير للنشر\nhttps://a-nadir.com'],
+fr:n=>['A-NADIR Publications : votre demande est acceptée','Bonjour '+n+',\n\nVotre demande auprès d’A-NADIR Publications est acceptée. Voici votre lien personnel vers votre espace, où vous ajoutez la couverture, le résumé et le prix de votre livre :\n\n{link}\n\nGardez ce lien pour vous et ne le partagez pas.\n\nA-NADIR Publications\nhttps://a-nadir.com'],
+en:n=>['A-NADIR Publications: your request is approved','Hello '+n+',\n\nYour request to A-NADIR Publications is approved. Here is your personal link to your space, where you add your book’s cover, summary and price:\n\n{link}\n\nKeep this link to yourself and do not share it.\n\nA-NADIR Publications\nhttps://a-nadir.com']};
+function linkBox(j){const box=el('div','linkbox');box.append(el('b',null,'Personal link for '+j.name+' (shown once, send it now):'),el('code',null,j.link));
+  const [sub,body]=(MAIL[j.lang]||MAIL.ar)(j.name),a=el('a','go','Email it to the author');a.style.marginTop='4px';a.href='mailto:'+j.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body.replace('{link}',j.link));
+  const c=btn('Copy link','',async()=>{await navigator.clipboard.writeText(j.link);c.textContent='Copied'});const row=el('div','acts');row.append(a,c);box.append(row);return box}
+function authorItem(a){const it=el('div','item'),h=el('h3',null,a.name);h.dir='auto';it.append(h,el('span','pill '+a.status,a.status),kv('Email',a.email),kv('Phone',a.phone),kv('Book',a.book_title),kv('About',a.about),kv('Language',a.lang),kv('Asked',when(a.created_at)));
+  const acts=el('div','acts');
+  if(a.status!=='approved')acts.append(btn('Approve','yes',async()=>{const j=await post('author',{id:a.id,action:'approve'});a.status='approved';it.append(linkBox(j));acts.remove()}));
+  else acts.append(btn('New personal link','',async()=>{it.append(linkBox(await post('author',{id:a.id,action:'new-link'})))}));
+  if(a.status!=='rejected')acts.append(btn(a.status==='approved'?'Suspend author':'Refuse','no',async()=>{if(!confirm(a.status==='approved'?'Suspend this author? Their link stops working and their books are hidden.':'Refuse this request?'))return;await post('author',{id:a.id,action:'reject'});await load()}));
+  it.append(acts);return it}
+function bookItem(b){const it=el('div','item bk'),img=el('img');img.alt='';if(b.has_cover)img.src='../api/admin/cover/'+b.id;const d=el('div');d.style.flex='1';const h=el('h3',null,b.title);h.dir='auto';
+  d.append(h,el('span','pill '+b.status,b.status),kv('Author',b.author_name+' · '+b.author_email),kv('Price',b.price_da+' DA'),kv('Language',b.lang),kv('Readers contact',b.contact_type+': '+b.contact_value),kv('Updated',when(b.updated_at)));
+  const s=el('p',null,b.summary);s.dir='auto';s.style.whiteSpace='pre-wrap';d.append(s);if(b.note)d.append(kv('Your note',b.note));
+  const acts=el('div','acts');
+  if(b.status!=='approved')acts.append(btn('Approve and publish','yes',async()=>{await post('book',{id:b.id,action:'approve'});await load()}));
+  if(b.status==='pending')acts.append(btn('Ask for changes','no',async()=>{const n=prompt('Note for the author (what to change):','');if(n===null)return;await post('book',{id:b.id,action:'reject',note:n});await load()}));
+  if(b.status==='approved')acts.append(btn('Hide from store','no',async()=>{await post('book',{id:b.id,action:'hide'});await load()}));
+  d.append(acts);it.append(img,d);return it}
+const TABS=[['authors-pending','Authors waiting',()=>data.authors.filter(a=>a.status==='pending'),authorItem],['books-pending','Book pages waiting',()=>data.books.filter(b=>b.status==='pending'),bookItem],['authors','All authors',()=>data.authors,authorItem],['books','All book pages',()=>data.books,bookItem]];
+function render(){const t=$('tabs');t.textContent='';TABS.forEach(([id,label,get])=>{const b=el('button',id===tab?'on':'',label+' ');b.append(el('span','count',String(get().length)));b.onclick=()=>{tab=id;render()};t.append(b)});
+  const [, ,get,make]=TABS.find(x=>x[0]===tab),box=$('list');box.textContent='';const rows=get();if(!rows.length)box.append(el('p','muted','Nothing here.'));rows.forEach(r=>box.append(make(r)))}
+async function load(){const r=await fetch('../api/admin/overview',{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();$('who').textContent=data.admin;render()}
+(async()=>{try{await load();$('app').hidden=false}catch(e){$('gate').hidden=false}})();
+</script></body></html>
