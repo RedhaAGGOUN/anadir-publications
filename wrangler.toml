@@ -11,6 +11,6 @@ database_id = "b142f98a-f427-4d92-bbfc-c13a77bc6d7c"
 [vars]
 # The admin console opens only to these addresses, after a Cloudflare Access sign-in.
 ADMIN_EMAILS = "aggoun.r.c@gmail.com,anadir.publications@gmail.com"
-# Filled in once Cloudflare Access is set up; while empty, the console stays locked for everyone.
-ACCESS_TEAM = ""
-ACCESS_AUD = ""
+# Cloudflare Access team and application audience: the console verifies every sign-in against them.
+ACCESS_TEAM = "bold-glade-9315"
+ACCESS_AUD = "5265ccffa57f179053c9f94a6d45d6f6310870119a26db484672314e0849d30d"
