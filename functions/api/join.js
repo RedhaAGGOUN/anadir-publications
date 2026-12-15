@@ -1,6 +1,7 @@
 // Public: an author asks to join. Nothing is published; the request waits for the admin.
-import { json, bad, db, uid, now, clean, isEmail, ipHash } from '../_lib.js';
-export async function onRequestPost({ request, env }) {
+import { json, bad, db, uid, now, clean, isEmail, ipHash, notify } from '../_lib.js';
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   let b; try { b = await request.json(); } catch (e) { return bad('invalid'); }
   if (b.website) return json({ ok: true }); // honeypot: bots fill it, people never see it
   const name = clean(b.name, 120), email = clean(b.email, 254).toLowerCase(), phone = clean(b.phone, 40), book = clean(b.book_title, 200), about = clean(b.about, 1500), lang = ['ar', 'fr', 'en'].includes(b.lang) ? b.lang : 'ar';
@@ -12,5 +13,6 @@ export async function onRequestPost({ request, env }) {
   const dup = await d.prepare(`SELECT status FROM authors WHERE email = ? ORDER BY created_at DESC LIMIT 1`).bind(email).first();
   if (dup && dup.status !== 'rejected') return json({ ok: true, already: true });
   await d.prepare(`INSERT INTO authors (id, name, email, phone, book_title, about, lang, status, created_at, ip_hash) VALUES (?,?,?,?,?,?,?,'pending',?,?)`).bind(uid(), name, email, phone, book, about, lang, now(), ip).run();
+  notify(ctx, 'New author request: ' + name, ['A new author asks to join A-NADIR.', '', 'Name: ' + name, 'Email: ' + email, phone && 'Phone: ' + phone, 'Book: ' + book, about && 'About: ' + about, 'Language: ' + lang]);
   return json({ ok: true });
 }

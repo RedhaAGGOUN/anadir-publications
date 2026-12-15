@@ -8,6 +8,10 @@ binding = "DB"
 database_name = "anadir-store"
 database_id = "b142f98a-f427-4d92-bbfc-c13a77bc6d7c"
 
+[[services]]
+binding = "NOTIFY"
+service = "anadir-notify"
+
 [vars]
 # The admin console opens only to these addresses, after a Cloudflare Access sign-in.
 ADMIN_EMAILS = "aggoun.r.c@gmail.com,anadir.publications@gmail.com"

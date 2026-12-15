@@ -1,5 +1,5 @@
 // The approved author's own space: read and submit book pages. Identified by the personal link's token.
-import { json, bad, db, uid, now, clean, isEmail, authorFromToken } from '../../_lib.js';
+import { json, bad, db, uid, now, clean, isEmail, authorFromToken, notify } from '../../_lib.js';
 const MAX_COVER = 450 * 1024;
 function cover(dataUrl) {
   const m = /^data:(image\/jpeg|image\/webp);base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl || '');
@@ -10,7 +10,8 @@ function cover(dataUrl) {
   if ((m[1] === 'image/jpeg' && !jpeg) || (m[1] === 'image/webp' && !webp)) return null;
   return { type: m[1], bytes };
 }
-export async function onRequest({ request, env, params }) {
+export async function onRequest(ctx) {
+  const { request, env, params } = ctx;
   const a = await authorFromToken(request, env);
   if (!a) return bad('forbidden', 403);
   const route = (params.route || []).join('/'), d = await db(env);
@@ -33,6 +34,7 @@ export async function onRequest({ request, env, params }) {
       if (!c && !own.has_cover) return bad('cover');
       if (c) await d.prepare(`UPDATE books SET cover = ?, cover_type = ? WHERE id = ?`).bind(c.bytes, c.type, id).run();
       await d.prepare(`UPDATE books SET title=?, summary=?, price_da=?, lang=?, contact_type=?, contact_value=?, status='pending', note=NULL, updated_at=? WHERE id=?`).bind(title, summary, price, lang, ctype, cval, now(), id).run();
+      notify(ctx, 'Book page changed: ' + title, ['An author changed a book page. It waits for your review.', '', 'Book: ' + title, 'Author: ' + a.name + ' · ' + a.email, 'Price: ' + price + ' DA']);
       return json({ ok: true, id });
     }
     if (!c) return bad('cover');
@@ -40,6 +42,7 @@ export async function onRequest({ request, env, params }) {
     if (count.n >= 30) return bad('too-many');
     const nid = uid();
     await d.prepare(`INSERT INTO books (id, author_id, title, summary, price_da, lang, contact_type, contact_value, cover, cover_type, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,'pending',?,?)`).bind(nid, a.id, title, summary, price, lang, ctype, cval, c.bytes, c.type, now(), now()).run();
+    notify(ctx, 'New book page: ' + title, ['An author added a book page. It waits for your review.', '', 'Book: ' + title, 'Author: ' + a.name + ' · ' + a.email, 'Price: ' + price + ' DA']);
     return json({ ok: true, id: nid });
   }
   return bad('not-found', 404);

@@ -62,3 +62,11 @@ export async function authorFromToken(request, env) {
   return await d.prepare(`SELECT id, name, email, status FROM authors WHERE token_hash = ? AND status = 'approved'`).bind(await sha256(t)).first();
 }
 export const ipHash = async (request) => (await sha256('anadir|' + (request.headers.get('cf-connecting-ip') || 'x'))).slice(0, 22);
+
+// Alert email to the A-NADIR inbox through the anadir-notify Worker. Never blocks or breaks the request it belongs to.
+export function notify(ctx, subject, lines) {
+  const svc = ctx.env && ctx.env.NOTIFY; if (!svc) return;
+  const text = lines.filter(Boolean).join('\n') + '\n\nOpen the console: https://a-nadir.com/admin/';
+  const job = svc.fetch('https://notify.internal/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subject, text }) }).then((r) => r.text()).catch(() => {});
+  try { ctx.waitUntil(job); } catch (e) {}
+}
