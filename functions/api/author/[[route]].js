@@ -16,7 +16,7 @@ export async function onRequest(ctx) {
   if (!a) return bad('forbidden', 403);
   const route = (params.route || []).join('/'), d = await db(env);
   if (request.method === 'GET' && route === 'me') {
-    const books = (await d.prepare(`SELECT id, title, summary, price_da, lang, contact_type, contact_value, status, note, updated_at, file_at IS NOT NULL AS file_ok, enc_at IS NOT NULL AS enc_ok, cover IS NOT NULL AS has_cover FROM books WHERE author_id = ? ORDER BY updated_at DESC`).bind(a.id).all()).results;
+    const books = (await d.prepare(`SELECT id, title, summary, price_da, lang, contact_type, contact_value, status, note, updated_at, file_at IS NOT NULL AS file_ok, enc_at IS NOT NULL AS enc_ok, seller, cover IS NOT NULL AS has_cover FROM books WHERE author_id = ? ORDER BY updated_at DESC`).bind(a.id).all()).results;
     return json({ name: a.name, email: a.email, books });
   }
   if (request.method === 'POST' && route === 'book') {

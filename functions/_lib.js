@@ -20,11 +20,16 @@ export async function db(env) {
       env.DB.prepare(`CREATE INDEX IF NOT EXISTS authors_token ON authors(token_hash)`),
       env.DB.prepare(`CREATE TABLE IF NOT EXISTS books (id TEXT PRIMARY KEY, author_id TEXT NOT NULL, title TEXT NOT NULL, summary TEXT NOT NULL, price_da INTEGER NOT NULL, lang TEXT, contact_type TEXT NOT NULL, contact_value TEXT NOT NULL, cover BLOB, cover_type TEXT, status TEXT NOT NULL DEFAULT 'pending', note TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`),
       env.DB.prepare(`CREATE INDEX IF NOT EXISTS books_status ON books(status)`),
+      // the locked (encrypted) book file, kept in pieces so readers can download it from the book page
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS files (book_id TEXT NOT NULL, idx INTEGER NOT NULL, data BLOB NOT NULL, PRIMARY KEY (book_id, idx))`),
+      // readers' orders for books sold by A-NADIR
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, book_id TEXT NOT NULL, title TEXT, price_da INTEGER, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, lang TEXT, status TEXT NOT NULL DEFAULT 'new', code TEXT, created_at TEXT NOT NULL, delivered_at TEXT, ip_hash TEXT)`),
+      env.DB.prepare(`CREATE INDEX IF NOT EXISTS orders_status ON orders(status)`),
     ]);
     // later additions: when the book file was received and when it was encrypted (both required before publishing)
     let cols = [];
     try { cols = (await env.DB.prepare(`PRAGMA table_info(books)`).all()).results.map((c) => c.name); } catch (e) {}
-    for (const c of ['file_at', 'enc_at', 'key_book']) if (!cols.includes(c)) { try { await env.DB.prepare(`ALTER TABLE books ADD COLUMN ${c} TEXT`).run(); } catch (e) {} }
+    for (const c of ['file_at', 'enc_at', 'key_book', 'seller', 'pb_name', 'pb_size', 'pb_parts']) if (!cols.includes(c)) { try { await env.DB.prepare(`ALTER TABLE books ADD COLUMN ${c} TEXT`).run(); } catch (e) {} }
     ready = true;
   }
   return env.DB;
