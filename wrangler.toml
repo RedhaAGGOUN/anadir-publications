@@ -8,6 +8,12 @@ binding = "DB"
 database_name = "anadir-store"
 database_id = "b142f98a-f427-4d92-bbfc-c13a77bc6d7c"
 
+# The key service's own database (codes, keys). The console creates codes in it and reads how many were used.
+[[d1_databases]]
+binding = "KEYS"
+database_name = "anadir-keys"
+database_id = "895ec768-0ecc-4bd0-961e-9a5b7a54b142"
+
 [[services]]
 binding = "NOTIFY"
 service = "anadir-notify"

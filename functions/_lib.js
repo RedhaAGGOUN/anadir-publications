@@ -24,7 +24,7 @@ export async function db(env) {
     // later additions: when the book file was received and when it was encrypted (both required before publishing)
     let cols = [];
     try { cols = (await env.DB.prepare(`PRAGMA table_info(books)`).all()).results.map((c) => c.name); } catch (e) {}
-    for (const c of ['file_at', 'enc_at']) if (!cols.includes(c)) { try { await env.DB.prepare(`ALTER TABLE books ADD COLUMN ${c} TEXT`).run(); } catch (e) {} }
+    for (const c of ['file_at', 'enc_at', 'key_book']) if (!cols.includes(c)) { try { await env.DB.prepare(`ALTER TABLE books ADD COLUMN ${c} TEXT`).run(); } catch (e) {} }
     ready = true;
   }
   return env.DB;
@@ -74,3 +74,10 @@ export function notify(ctx, subject, lines) {
   const job = svc.fetch('https://notify.internal/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subject, text }) }).then((r) => r.text()).catch(() => {});
   try { ctx.waitUntil(job); } catch (e) {}
 }
+
+// ---- codes: same rules as the key service (anadir-keys Worker), whose database is bound as KEYS ----
+const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no look-alikes (0/O, 1/I/L)
+export const newCode = () => { let s = ''; while (s.length < 12) { const b = crypto.getRandomValues(new Uint8Array(1))[0]; if (b < 248) s += ALPHA[b % 31]; } return s; };
+export const bookTag = (bookId) => { let h = 2166136261; for (const ch of String(bookId)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; let t = ''; for (let i = 0; i < 4; i++) { t += ALPHA[h % 31]; h = Math.floor(h / 31); } return t; };
+export const showCode = (c, bookId) => bookTag(bookId) + '-' + c.match(/.{4}/g).join('-');
+export const isKeyBook = (v) => /^b_[0-9a-f]{6,40}$/.test(String(v || ''));
