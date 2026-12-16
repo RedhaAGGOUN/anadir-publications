@@ -74,6 +74,7 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
 .topbar{position:sticky;top:0;z-index:60;background:#fffffff2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 14px #1b2a4a1f}
 @media(max-width:760px){.topbar header.top{padding:8px 0;gap:6px 10px}.topbar .brand img{width:34px;height:34px}.topbar .brand .ar{font-size:20px}.topbar .brand .lat{display:none}.topbar .langs button{min-height:36px;padding:5px 11px}.topbar .tabs a{padding:5px 11px}}
 html{scroll-padding-top:96px}
+.abcov{aspect-ratio:641/910;object-fit:cover;background:#ece9df}.abauth{color:var(--mute);font-size:15.5px;margin-top:-6px}.absum{margin:0;font-size:15px;line-height:1.75;color:#3a4358;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}#ab-grid .bcard{min-width:0}#ab-grid h3,#ab-grid .abauth,#ab-grid .absum{overflow-wrap:anywhere}#ab-grid h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#ab-grid .bpr{margin-top:auto}#ab-grid .order{margin-top:0;text-align:center}#ab-grid .bct a:first-child{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 </style>
 <script>try{if(sessionStorage.getItem('anadir-splash'))document.documentElement.className+=' nosplash'}catch(e){}</script>
 <style>
@@ -136,6 +137,10 @@ try{sessionStorage.setItem('anadir-splash','1')}catch(e){}})();</script>
       <div class="bct"><a href="https://wa.me/33766884953?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B1%D9%85%D8%B2%20%C2%AB%D8%A7%D9%84%D8%B0%D8%A7%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D8%A7%D9%86%D8%B7%D9%8A%D8%A9%C2%BB%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%203." data-wa="3" target="_blank" rel="noopener" data-t="bkWa"></a><a href="mailto:contact@a-nadir.com?subject=%D8%B1%D9%85%D8%B2%20%D8%A7%D9%84%D8%B0%D8%A7%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D8%A7%D9%86%D8%B7%D9%8A%D8%A9%20-%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%203" data-mail="3" data-t="bkMail"></a></div></div>
   </div>
     <div class="note"><span data-t="bkHow"></span> <a href="https://wa.me/33766884953" dir="ltr" target="_blank" rel="noopener">+33 7 66 88 49 53</a> · <a href="mailto:contact@a-nadir.com" dir="ltr">contact@a-nadir.com</a></div>
+  <div id="authors-books" hidden>
+  <h3 class="sub" id="ab-h"></h3><p id="ab-p" style="color:var(--mute);margin:0 0 12px;max-width:44em"></p>
+  <div class="bgrid" id="ab-grid"></div>
+  </div>
   <h3 class="sub" data-t="csH"></h3>
   <div class="bgrid">
     <div class="bcard soon"><img class="bcovi" src="cover-hack.jpg" alt="" loading="lazy" width="640" height="908">
@@ -164,18 +169,15 @@ try{sessionStorage.setItem('anadir-splash','1')}catch(e){}})();</script>
       <div class="tags"><span class="tg" data-t="csSoon"></span></div></div>
   </div>
 </div></section>
-<section id="authors-books" hidden style="padding:34px 0"><div class="wrap">
-<h2 id="ab-h"></h2><p id="ab-p" style="color:#5b6785"></p>
-<div id="ab-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:16px"></div>
-</div></section>
-<script>(function(){var T={ar:['كتب المؤلّفين','كتب إلكترونية محميّة من مؤلّفين مستقلّين. اطلب الرمز من المؤلّف مباشرة.','اطلب الرمز من المؤلّف','دج','السلام عليكم، أريد رمز كتاب «{t}».'],fr:['Livres des auteurs','Des livres numériques protégés d’auteurs indépendants. Demandez le code directement à l’auteur.','Demander le code à l’auteur','DA','Bonjour, je souhaite le code du livre « {t} ».'],en:['Authors’ books','Protected e-books from independent authors. Ask the author directly for the code.','Ask the author for the code','DA','Hello, I would like the code for the book “{t}”.']};var books=[];
-function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e}
+<script>(function(){var T={ar:['كتب المؤلّفين','كتب إلكترونية محميّة من مؤلّفين مستقلّين ننشر لهم. افتح صفحة الكتاب، واطلب الرمز من المؤلّف مباشرة.','اطلب الرمز من المؤلّف','دج','السلام عليكم، أريد رمز كتاب «{t}».','صفحة الكتاب','السعر','الملخّص وصفحة الكتاب ←'],fr:['Livres des auteurs','Des livres numériques protégés d’auteurs indépendants que nous publions. Ouvrez la page du livre et demandez le code directement à l’auteur.','Demander le code à l’auteur','DA','Bonjour, je souhaite le code du livre « {t} ».','Page du livre','Prix','Résumé et page du livre →'],en:['Authors’ books','Protected e-books from independent authors we publish. Open the book’s page and ask the author directly for the code.','Ask the author for the code','DA','Hello, I would like the code for the book “{t}”.','Book page','Price','Summary and book page →']};var books=[];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function draw(){var l=T[document.documentElement.lang]?document.documentElement.lang:'ar',t=T[l],g=document.getElementById('ab-grid');document.getElementById('ab-h').textContent=t[0];document.getElementById('ab-p').textContent=t[1];g.textContent='';
-books.forEach(function(b){var c=el('div');c.style.cssText='background:#fff;border:1px solid #dfe3ee;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px';var i=el('img');i.src='api/cover/'+b.id;i.alt='';i.loading='lazy';i.style.cssText='width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#eee';
-var h=el('h3',b.title);h.dir='auto';h.style.margin='4px 0 0';var a=el('div',b.author);a.dir='auto';a.style.color='#5b6785';var s=el('p',b.summary.length>220?b.summary.slice(0,220)+'…':b.summary);s.dir='auto';s.style.cssText='margin:0;font-size:15px;line-height:1.7';var p=el('b',b.price_da+' '+t[3]);
-var k=el('a',t[2]);k.target='_blank';k.rel='noopener';k.style.cssText='margin-top:auto;background:#e0a526;color:#1b2a4a;border-radius:10px;padding:9px 14px;text-align:center;font-weight:700;text-decoration:none';var m=t[4].replace('{t}',b.title);
-k.href=b.contact_type==='email'?'mailto:'+encodeURIComponent(b.contact_value)+'?subject='+encodeURIComponent(b.title)+'&body='+encodeURIComponent(m):'https://wa.me/'+b.contact_value+'?text='+encodeURIComponent(m);
-c.append(i,h,a,s,p,k);g.append(c)})}
+books.forEach(function(b){var url='book.html?id='+encodeURIComponent(b.id),c=el('div','bcard');var ia=el('a');ia.href=url;var i=el('img','bcovi abcov');i.src='api/cover/'+b.id;i.alt='';i.loading='lazy';ia.append(i);
+var h=el('h3'),hl=el('a','bkl',b.title);hl.href=url;h.dir='auto';h.append(hl);var a=el('div','abauth',b.author);a.dir='auto';var s=el('p','absum',b.summary);s.dir='auto';var more=el('a','bksum',t[7]);more.href=url;
+var pr=el('div','bpr'),pd=el('div');pd.append(el('span',null,t[6]));var pb=el('b',null,b.price_da+' '+t[3]);pb.dir=l==='ar'?'rtl':'ltr';pd.append(pb);pr.append(pd);
+var ct=el('div','bct'),k=el('a',null,t[2]);k.target='_blank';k.rel='noopener';var m=t[4].replace('{t}',b.title);
+k.href=b.contact_type==='email'?'mailto:'+encodeURIComponent(b.contact_value)+'?subject='+encodeURIComponent(b.title)+'&body='+encodeURIComponent(m):'https://wa.me/'+b.contact_value+'?text='+encodeURIComponent(m);ct.append(k);
+c.append(ia,h,a,s,more,pr,ct);g.append(c)})}
 fetch('api/books').then(function(r){return r.ok?r.json():{books:[]}}).then(function(j){books=j.books||[];if(books.length){document.getElementById('authors-books').hidden=false;draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}}).catch(function(){})})();</script>
 <footer><div class="wrap"><div class="slogan"><div class="slogan-ar" lang="ar">﴿ نٓ وَالْقَلَمِ وَمَا يَسْطُرُونَ ﴾</div><div class="slogan-tr slogan-trx"></div></div><div id="contact-line"></div><div>© 2026 النذير للنشر · A-NADIR Publications</div></div></footer>
 

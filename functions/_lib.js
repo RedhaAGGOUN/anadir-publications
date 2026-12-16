@@ -21,6 +21,10 @@ export async function db(env) {
       env.DB.prepare(`CREATE TABLE IF NOT EXISTS books (id TEXT PRIMARY KEY, author_id TEXT NOT NULL, title TEXT NOT NULL, summary TEXT NOT NULL, price_da INTEGER NOT NULL, lang TEXT, contact_type TEXT NOT NULL, contact_value TEXT NOT NULL, cover BLOB, cover_type TEXT, status TEXT NOT NULL DEFAULT 'pending', note TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`),
       env.DB.prepare(`CREATE INDEX IF NOT EXISTS books_status ON books(status)`),
     ]);
+    // later additions: when the book file was received and when it was encrypted (both required before publishing)
+    let cols = [];
+    try { cols = (await env.DB.prepare(`PRAGMA table_info(books)`).all()).results.map((c) => c.name); } catch (e) {}
+    for (const c of ['file_at', 'enc_at']) if (!cols.includes(c)) { try { await env.DB.prepare(`ALTER TABLE books ADD COLUMN ${c} TEXT`).run(); } catch (e) {} }
     ready = true;
   }
   return env.DB;
