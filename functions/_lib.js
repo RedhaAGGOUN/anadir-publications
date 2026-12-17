@@ -86,3 +86,21 @@ export const newCode = () => { let s = ''; while (s.length < 12) { const b = cry
 export const bookTag = (bookId) => { let h = 2166136261; for (const ch of String(bookId)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; let t = ''; for (let i = 0; i < 4; i++) { t += ALPHA[h % 31]; h = Math.floor(h / 31); } return t; };
 export const showCode = (c, bookId) => bookTag(bookId) + '-' + c.match(/.{4}/g).join('-');
 export const isKeyBook = (v) => /^b_[0-9a-f]{6,40}$/.test(String(v || ''));
+
+// ---- A-NADIR's own editions: locked files that ship with the site (/books/*.pbook). The console creates their codes directly. ----
+export const HOUSE_AUTHOR = 'رضا شوقي عڤون';
+export const HOUSE = [
+  { id: 'kantic-t1', key_book: 'b_72a4e893e770c3bf', title: 'الذاكرة الكوانطية · الجزء الأول: الصحوة والتأسيس', label: 'Kantic Memory · Tome 1', cover: 'cover-kantic-t1.jpg' },
+  { id: 'kantic-t2', key_book: 'b_7dc4a81ae214c103', title: 'الذاكرة الكوانطية · الجزء الثاني: التيه والأقنعة والتشريح', label: 'Kantic Memory · Tome 2', cover: 'cover-kantic-t2.jpg' },
+  { id: 'kantic-t3', key_book: 'b_0d6701bfdfd014c7', title: 'الذاكرة الكوانطية · الجزء الثالث: الارتداد والمعراج', label: 'Kantic Memory · Tome 3', cover: 'cover-kantic-t3.jpg' },
+];
+// New codes for one book of the key service, written where the Reader app looks them up.
+export async function makeCodes(env, keyBook, title, owner, n) {
+  const made = [], t = Date.now();
+  for (let tries = 0; made.length < n && tries < n + 20; tries++) {
+    const code = newCode();
+    const r = await env.KEYS.prepare(`INSERT OR IGNORE INTO codes (code, book_id, title, owner, status, created) VALUES (?,?,?,?, 'new', ?)`).bind(code, keyBook, String(title).slice(0, 300), String(owner).slice(0, 120), t).run();
+    if (r.meta.changes) made.push(showCode(code, keyBook));
+  }
+  return made;
+}
