@@ -91,7 +91,7 @@ export const isKeyBook = (v) => /^b_[0-9a-f]{6,40}$/.test(String(v || ''));
 export const HOUSE_AUTHOR = 'رضا شوقي عڤون';
 export const HOUSE = [
   { id: 'kantic-t1', key_book: 'b_3c4340b9bbca8327', title: 'الذاكرة الكوانطية · الجزء الأول: الصحوة والتأسيس', label: 'Kantic Memory · Tome 1', cover: 'cover-kantic-t1.jpg' },
-  { id: 'kantic-t2', key_book: 'b_19962d77d8d7a135', title: 'الذاكرة الكوانطية · الجزء الثاني: التيه والأقنعة والتشريح', label: 'Kantic Memory · Tome 2', cover: 'cover-kantic-t2.jpg' },
+  { id: 'kantic-t2', key_book: 'b_56bf9787532fe6b0', title: 'الذاكرة الكوانطية · الجزء الثاني: التيه والأقنعة والتشريح', label: 'Kantic Memory · Tome 2', cover: 'cover-kantic-t2.jpg' },
   { id: 'kantic-t3', key_book: 'b_0d6701bfdfd014c7', title: 'الذاكرة الكوانطية · الجزء الثالث: الارتداد والمعراج', label: 'Kantic Memory · Tome 3', cover: 'cover-kantic-t3.jpg' },
 ];
 // New codes for one book of the key service, written where the Reader app looks them up.
