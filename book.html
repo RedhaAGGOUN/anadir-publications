@@ -128,6 +128,7 @@ try{sessionStorage.setItem('anadir-splash','1')}catch(e){}})();</script>
       <a id="bk-file" class="bkfile" hidden></a>
       <h2 id="bk-sh" class="bksh"></h2>
       <div id="bk-sum" class="bksumm" dir="auto"></div>
+      <div id="bk-rv"></div>
       <form id="order" class="bkorder" hidden novalidate>
         <h2 id="or-h" class="bksh" style="margin-top:0"></h2><p id="or-p" class="orp"></p>
         <div class="orgrid"><label><span id="or-ln"></span><input id="or-name" name="name" autocomplete="name" maxlength="120" required></label><label><span id="or-le"></span><input id="or-email" name="email" type="email" autocomplete="email" maxlength="254" dir="ltr" required></label></div>
@@ -158,7 +159,7 @@ function say(k,ok){var om=$('or-msg');om.dataset.k=k;om.className='ormsg '+(ok?'
 $('order').addEventListener('submit',function(e){e.preventDefault();if(!book)return;var n=$('or-name').value.trim(),m=$('or-email').value.trim();if(n.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return say('e1');if(!$('or-agree').checked)return say('e2');
 var b=$('or-send');b.disabled=true;fetch('api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({book:book.id,name:n,email:m,phone:$('or-phone').value.trim(),website:$('or-web').value,agree:true,lang:T[document.documentElement.lang]?document.documentElement.lang:'ar'})}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){if(x.s===200){say(x.j.already?'already':'ok',true);$('order').querySelectorAll('label,button').forEach(function(el){el.style.display='none'})}else{b.disabled=false;say(x.s===429?'e3':x.j.error==='missing'?'e1':'e4')}}).catch(function(){b.disabled=false;say('e4')})});
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-fetch('api/books').then(function(r){return r.ok?r.json():{books:[]}}).then(function(j){book=(j.books||[]).filter(function(b){return b.id===id})[0]||null;done=true;if(book){$('bk-img').src='api/cover/'+book.id;$('bk').hidden=false}else $('bk-miss').hidden=false;draw()}).catch(function(){done=true;$('bk-miss').hidden=false;draw()})})();</script>
+fetch('api/books').then(function(r){return r.ok?r.json():{books:[]}}).then(function(j){book=(j.books||[]).filter(function(b){return b.id===id})[0]||null;done=true;if(book){$('bk-img').src='api/cover/'+book.id;$('bk').hidden=false;$('bk-rv').setAttribute('data-rv-box',book.id);if(window.AnadirReviews)AnadirReviews.init()}else $('bk-miss').hidden=false;draw()}).catch(function(){done=true;$('bk-miss').hidden=false;draw()})})();</script>
 <footer><div class="wrap"><div class="slogan"><div class="slogan-ar" lang="ar">﴿ نٓ وَالْقَلَمِ وَمَا يَسْطُرُونَ ﴾</div><div class="slogan-tr slogan-trx"></div></div><div id="contact-line"></div><div>© 2026 النذير للنشر · A-NADIR Publications</div></div></footer>
 
 <script>
@@ -226,5 +227,6 @@ document.querySelectorAll('.langs button').forEach(b => b.addEventListener('clic
 let saved = null; try { saved = localStorage.getItem('anadir-lang'); } catch (e) {}
 setLang(saved || 'ar'); // Arabic first; a visitor's own choice is remembered
 </script>
+<script src="reviews.js" defer></script>
 </body>
 </html>

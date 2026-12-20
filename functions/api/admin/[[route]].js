@@ -20,7 +20,11 @@ export async function onRequest({ request, env, params }) {
     } catch (e) {} }
     const orders = (await d.prepare(`SELECT id, book_id, title, price_da, name, email, phone, lang, status, code, created_at, delivered_at FROM orders ORDER BY created_at DESC LIMIT 1000`).all()).results;
     for (const k of books) { k.seller = k.seller === 'anadir' ? 'anadir' : 'author'; k.pb_size = Number(k.pb_size) || 0; k.delivered = orders.filter((o) => o.book_id === k.id && o.status === 'delivered').length; }
-    return json({ admin: who, authors, books, orders, house, codesOn, pricePerCopy: PRICE_PER_COPY });
+    // readers' ratings waiting for approval, and those already decided
+    const titles = new Map([...HOUSE.map((h) => [h.id, h.title]), ...books.map((k) => [k.id, k.title])]);
+    const reviews = (await d.prepare(`SELECT id, book_id, stars, name, comment, lang, status, created_at FROM reviews ORDER BY created_at DESC LIMIT 500`).all()).results;
+    for (const r of reviews) r.title = titles.get(r.book_id) || '(book removed)';
+    return json({ admin: who, authors, books, orders, house, reviews, codesOn, pricePerCopy: PRICE_PER_COPY });
   }
   if (request.method === 'GET' && route.startsWith('house-codes/')) { // every code of one A-NADIR edition
     const h = HOUSE.find((x) => x.id === route.slice(12));
@@ -50,6 +54,15 @@ export async function onRequest({ request, env, params }) {
   if (request.method !== 'POST') return bad('not-found', 404);
   let b; try { b = await request.json(); } catch (e) { return bad('invalid'); }
   const id = clean(b.id, 40);
+  if (route === 'review') { // approve, hide or delete a reader's rating
+    const r = await d.prepare(`SELECT id FROM reviews WHERE id = ?`).bind(id).first();
+    if (!r) return bad('not-found', 404);
+    if (b.action === 'delete') { await d.prepare(`DELETE FROM reviews WHERE id = ?`).bind(id).run(); return json({ ok: true }); }
+    const st = b.action === 'approve' ? 'approved' : b.action === 'hide' ? 'hidden' : null;
+    if (!st) return bad('invalid');
+    await d.prepare(`UPDATE reviews SET status = ?, decided_at = ? WHERE id = ?`).bind(st, now(), id).run();
+    return json({ ok: true });
+  }
   if (route === 'author') {
     const a = await d.prepare(`SELECT id, name, email, lang FROM authors WHERE id = ?`).bind(id).first();
     if (!a) return bad('not-found', 404);

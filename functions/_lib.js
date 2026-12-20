@@ -25,6 +25,10 @@ export async function db(env) {
       // readers' orders for books sold by A-NADIR
       env.DB.prepare(`CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, book_id TEXT NOT NULL, title TEXT, price_da INTEGER, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, lang TEXT, status TEXT NOT NULL DEFAULT 'new', code TEXT, created_at TEXT NOT NULL, delivered_at TEXT, ip_hash TEXT)`),
       env.DB.prepare(`CREATE INDEX IF NOT EXISTS orders_status ON orders(status)`),
+      // readers' star ratings and comments: one per unlock code (kept only as a hash), shown after the admin approves
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, book_id TEXT NOT NULL, code_hash TEXT NOT NULL, stars INTEGER NOT NULL, name TEXT NOT NULL, comment TEXT, lang TEXT, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL, decided_at TEXT, ip_hash TEXT, UNIQUE (book_id, code_hash))`),
+      env.DB.prepare(`CREATE INDEX IF NOT EXISTS reviews_book ON reviews(book_id, status)`),
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS review_tries (ip_hash TEXT NOT NULL, at TEXT NOT NULL)`),
     ]);
     // later additions: when the book file was received and when it was encrypted (both required before publishing)
     let cols = [];
@@ -103,4 +107,15 @@ export async function makeCodes(env, keyBook, title, owner, n) {
     if (r.meta.changes) made.push(showCode(code, keyBook));
   }
   return made;
+}
+
+// ---- reviews: which key-service book a review page belongs to (an A-NADIR edition or an approved store book) ----
+export async function reviewBook(env, id) {
+  id = String(id || '');
+  const h = HOUSE.find((x) => x.id === id);
+  if (h) return { id: h.id, key_book: h.key_book, title: h.title };
+  if (!/^[0-9a-zA-Z_-]{8,40}$/.test(id)) return null;
+  const d = await db(env);
+  const b = await d.prepare(`SELECT b.id, b.key_book, b.title FROM books b JOIN authors a ON a.id = b.author_id WHERE b.id = ? AND b.status = 'approved' AND a.status = 'approved' AND b.key_book IS NOT NULL`).bind(id).first();
+  return b ? { id: b.id, key_book: b.key_book, title: b.title } : null;
 }
