@@ -153,24 +153,8 @@ try{sessionStorage.setItem('anadir-splash','1')}catch(e){}})();</script>
       <h3 data-t="csT3"></h3>
       <div class="tags"><span class="tg" data-t="csSoon"></span><span class="tg free" data-t="csFree"></span></div></div>
   </div>
-  <h3 class="sub" data-t="csSulhH"></h3>
-  <div class="bgrid five">
-    <div class="bcard soon"><img class="bcovi" src="cover-sulh-v1.jpg" alt="" loading="lazy" width="480" height="725">
-      <h3 data-t="cs2a"></h3>
-      <div class="tags"><span class="tg" data-t="csSoon"></span></div></div>
-    <div class="bcard soon"><img class="bcovi" src="cover-sulh-v2.jpg" alt="" loading="lazy" width="480" height="725">
-      <h3 data-t="cs2b"></h3>
-      <div class="tags"><span class="tg" data-t="csSoon"></span></div></div>
-    <div class="bcard soon"><img class="bcovi" src="cover-sulh-v3.jpg" alt="" loading="lazy" width="480" height="725">
-      <h3 data-t="cs2c"></h3>
-      <div class="tags"><span class="tg" data-t="csSoon"></span></div></div>
-    <div class="bcard soon"><img class="bcovi" src="cover-sulh-v4.jpg" alt="" loading="lazy" width="480" height="725">
-      <h3 data-t="cs2d"></h3>
-      <div class="tags"><span class="tg" data-t="csSoon"></span></div></div>
-    <div class="bcard soon"><img class="bcovi" src="cover-sulh-guide.jpg" alt="" loading="lazy" width="480" height="746">
-      <h3 data-t="cs2e"></h3>
-      <div class="tags"><span class="tg" data-t="csSoon"></span></div></div>
-  </div>
+  <h3 class="sub" id="sl-h"></h3><p id="sl-p" style="color:var(--mute);margin:0 0 12px;max-width:44em"></p>
+  <div class="bgrid five" id="sl-grid"></div>
 </div></section>
 <script>(function(){var T={ar:['كتب المؤلّفين','كتب إلكترونية محميّة من مؤلّفين مستقلّين ننشر لهم. افتح صفحة الكتاب، واطلب الرمز من المؤلّف مباشرة.','اطلب الرمز من المؤلّف','دج','السلام عليكم، أريد رمز كتاب «{t}».','صفحة الكتاب','السعر','الملخّص وصفحة الكتاب ←','اطلب الكتاب من النذير','يبيعه النذير للنشر'],fr:['Livres des auteurs','Des livres numériques protégés d’auteurs indépendants que nous publions. Ouvrez la page du livre et demandez le code directement à l’auteur.','Demander le code à l’auteur','DA','Bonjour, je souhaite le code du livre « {t} ».','Page du livre','Prix','Résumé et page du livre →','Commander chez A-NADIR','Vendu par A-NADIR Publications'],en:['Authors’ books','Protected e-books from independent authors we publish. Open the book’s page and ask the author directly for the code.','Ask the author for the code','DA','Hello, I would like the code for the book “{t}”.','Book page','Price','Summary and book page →','Order from A-NADIR','Sold by A-NADIR Publications']};var books=[];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -182,6 +166,33 @@ var ct=el('div','bct'),k;if(b.seller==='anadir'){k=el('a',null,t[8]);k.href=url+
 k.href=b.contact_type==='email'?'mailto:'+encodeURIComponent(b.contact_value)+'?subject='+encodeURIComponent(b.title)+'&body='+encodeURIComponent(m):'https://wa.me/'+b.contact_value+'?text='+encodeURIComponent(m)}ct.append(k);
 var rs=el('span');rs.setAttribute('data-rv-stars',b.id);c.append(ia,h,rs,a,s,more,pr,ct);g.append(c)});if(window.AnadirReviews)AnadirReviews.init()}
 fetch('api/books').then(function(r){return r.ok?r.json():{books:[]}}).then(function(j){books=j.books||[];if(books.length){document.getElementById('authors-books').hidden=false;draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}}).catch(function(){})})();</script>
+<script>(function(){
+var ORDER=[5,1,2,3,4,0];
+var PR={5:[250,150],1:[400,250],2:[300,150],3:[350,200],4:[350,200],0:[1200,650]};
+var TI={ar:['من الخصام إلى الوئام — الكتاب كاملًا','الجزء الأول: مهارات المصلح','الجزء الثاني: إصلاح الأسرة','الجزء الثالث: إصلاح المجتمع','الجزء الرابع: منهج المصلح وأدواته','دليل عملي: الإصلاح بين الأشخاص'],
+fr:['Le livre complet (les 4 tomes)','Tome 1 : Les compétences du réconciliateur','Tome 2 : Réconcilier la famille','Tome 3 : Réconcilier la société','Tome 4 : La méthode du réconciliateur et ses outils','Guide pratique : la réconciliation entre les personnes'],
+en:['The Complete Book (all 4 volumes)',"Volume 1: The Reconciler's Skills",'Volume 2: Reconciling the Family','Volume 3: Reconciling Society',"Volume 4: The Reconciler's Method and Tools",'A Guide to Reconciliation Between People']};
+var FULL={ar:'من الخصام إلى الوئام',fr:'De la discorde à la concorde',en:'From Discord to Concord'};
+var X={ar:{h:'سلسلة «من الخصام إلى الوئام»: إصلاح ذات البين',p:'دليل الجيب وأربعة أجزاء والكتاب كاملًا، بالعربية والفرنسية والإنجليزية. نزّل الملف المقفل، ثم اطلب رمزه لتفتحه.',u:'أقل من 25 سنة',o:'25 سنة فأكثر',da:'دج',dl:'تنزيل الملف المقفل',wa:'الرمز عبر واتساب',ml:'بالبريد',ot:'الطبعات الأخرى:',msg:'السلام عليكم، أريد رمز كتاب «{t}».',pk:'دليل الجيب'},
+fr:{h:'La série « De la discorde à la concorde » : la réconciliation',p:'Le guide de poche, les quatre tomes et le livre complet, en arabe, en français et en anglais. Téléchargez le fichier verrouillé, puis demandez son code pour l’ouvrir.',u:'Moins de 25 ans',o:'25 ans et plus',da:'DA',dl:'Télécharger le fichier verrouillé',wa:'Code par WhatsApp',ml:'Par e-mail',ot:'Autres éditions :',msg:'Bonjour, je souhaite le code du livre « {t} ».',pk:'Guide de poche'},
+en:{h:'The “From Discord to Concord” series: reconciliation',p:'The pocket guide, the four volumes and the complete book, in Arabic, French and English. Download the locked file, then ask for its code to open it.',u:'Under 25',o:'25 and over',da:'DA',dl:'Download the locked file',wa:'Code by WhatsApp',ml:'By e-mail',ot:'Other editions:',msg:'Hello, I would like the code for the book “{t}”.',pk:'Pocket guide'}};
+var LN={ar:'العربية',fr:'Français',en:'English'};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function name(l,n){return n===0?(l==='ar'?TI.ar[0]:FULL[l]+' — '+TI[l][0]):FULL[l]+' — '+TI[l][n]}
+function draw(){var l=X[document.documentElement.lang]?document.documentElement.lang:'ar',x=X[l],g=document.getElementById('sl-grid');
+document.getElementById('sl-h').textContent=x.h;document.getElementById('sl-p').textContent=x.p;g.textContent='';
+ORDER.forEach(function(n){var id='sulh-'+l+'-'+n,file='books/Sulh-'+l.toUpperCase()+'-'+n+'.pbook',tt=n===0&&l==='ar'?TI.ar[0]:(n===5?x.pk+' · '+TI[l][5]:(n===0?TI[l][0]:TI[l][n])),c=el('div','bcard');
+var im=el('img','bcovi');im.src='cover-sulh-'+l+'-'+n+'.jpg';im.alt='';im.loading='lazy';im.width=480;im.height=n===5?746:725;c.append(im);
+var h=el('h3'),hl=el('span','bkl',tt);h.dir='auto';h.append(hl);c.append(h);
+var rs=el('span');rs.setAttribute('data-rv-stars',id);c.append(rs);
+var pr=el('div','bpr'),d1=el('div'),d2=el('div'),b1=el('b',null,PR[n][1]+' '+x.da),b2=el('b',null,PR[n][0]+' '+x.da);b1.dir=b2.dir=l==='ar'?'rtl':'ltr';
+d1.append(el('span',null,x.u),b1);d2.append(el('span',null,x.o),b2);pr.append(d1,d2);c.append(pr);
+var dl=el('a','order',x.dl);dl.href=file;dl.setAttribute('download','');c.append(dl);
+var m=x.msg.replace('{t}',name(l,n)),ct=el('div','bct'),w=el('a',null,x.wa);w.href='https://wa.me/33766884953?text='+encodeURIComponent(m);w.target='_blank';w.rel='noopener';
+var ma=el('a',null,x.ml);ma.href='mailto:contact@a-nadir.com?subject='+encodeURIComponent(name(l,n))+'&body='+encodeURIComponent(m);ct.append(w,ma);c.append(ct);
+var ot=el('div','note'),s=el('span',null,x.ot+' ');ot.append(s);['ar','fr','en'].filter(function(k){return k!==l}).forEach(function(k,i){if(i)ot.append(document.createTextNode(' · '));var a=el('a',null,LN[k]);a.href='books/Sulh-'+k.toUpperCase()+'-'+n+'.pbook';a.setAttribute('download','');ot.append(a)});c.append(ot);
+g.append(c)});if(window.AnadirReviews)AnadirReviews.init()}
+draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();</script>
 <footer><div class="wrap"><div class="slogan"><div class="slogan-ar" lang="ar">﴿ نٓ وَالْقَلَمِ وَمَا يَسْطُرُونَ ﴾</div><div class="slogan-tr slogan-trx"></div></div><div id="contact-line"></div><div>© 2026 النذير للنشر · A-NADIR Publications</div></div></footer>
 
 <script>
