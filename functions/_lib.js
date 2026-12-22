@@ -28,6 +28,9 @@ export async function db(env) {
       // readers' star ratings and comments: one per unlock code (kept only as a hash), shown after the admin approves
       env.DB.prepare(`CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, book_id TEXT NOT NULL, code_hash TEXT NOT NULL, stars INTEGER NOT NULL, name TEXT NOT NULL, comment TEXT, lang TEXT, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL, decided_at TEXT, ip_hash TEXT, UNIQUE (book_id, code_hash))`),
       env.DB.prepare(`CREATE INDEX IF NOT EXISTS reviews_book ON reviews(book_id, status)`),
+      // free codes claimed from the library (one per email per free book)
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS claims (id TEXT PRIMARY KEY, book_id TEXT NOT NULL, email TEXT NOT NULL, name TEXT, lang TEXT, code TEXT NOT NULL, created_at TEXT NOT NULL, ip_hash TEXT, UNIQUE (book_id, email))`),
+      env.DB.prepare(`CREATE INDEX IF NOT EXISTS claims_day ON claims(created_at)`),
       env.DB.prepare(`CREATE TABLE IF NOT EXISTS review_tries (ip_hash TEXT NOT NULL, at TEXT NOT NULL)`),
     ]);
     // later additions: when the book file was received and when it was encrypted (both required before publishing)
@@ -116,6 +119,8 @@ export const HOUSE = [
   { id: 'sulh-fr-4', key_book: 'b_24c8a2da2fb4c74e', title: 'De la discorde à la concorde — Tome 4 : La méthode du réconciliateur et ses outils', label: 'Sulh FR · Vol 4', cover: 'cover-sulh-fr-4.jpg' },
   { id: 'sulh-fr-5', key_book: 'b_c6ce46130bf336b8', title: 'De la discorde à la concorde — Guide pratique : la réconciliation entre les personnes', label: 'Sulh FR · Pocket guide', cover: 'cover-sulh-fr-5.jpg' },
 ];
+// Free editions: anybody may download the locked file and claim a code from the library (Volume 1 of the Sulh series, in each language).
+export const FREE_BOOKS = ['sulh-ar-1', 'sulh-fr-1', 'sulh-en-1'];
 // New codes for one book of the key service, written where the Reader app looks them up.
 export async function makeCodes(env, keyBook, title, owner, n) {
   const made = [], t = Date.now();
