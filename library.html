@@ -75,6 +75,21 @@ footer a{color:#fff}footer a:hover{color:var(--gold)}
 @media(max-width:760px){.topbar header.top{padding:8px 0;gap:6px 10px}.topbar .brand img{width:34px;height:34px}.topbar .brand .ar{font-size:20px}.topbar .brand .lat{display:none}.topbar .langs button{min-height:36px;padding:5px 11px}.topbar .tabs a{padding:5px 11px}}
 html{scroll-padding-top:96px}
 .abcov{aspect-ratio:641/910;object-fit:cover;background:#ece9df}.abauth{color:var(--mute);font-size:15.5px;margin-top:-6px}.absum{margin:0;font-size:15px;line-height:1.75;color:#3a4358;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}#ab-grid .bcard{min-width:0}#ab-grid h3,#ab-grid .abauth,#ab-grid .absum{overflow-wrap:anywhere}#ab-grid h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#ab-grid .bpr{margin-top:auto}#ab-grid .order{margin-top:0;text-align:center}#ab-grid .bct a:first-child{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+.dtl{display:block;width:100%;margin:2px 0 8px;padding:8px;border:1.5px solid #14213d;border-radius:10px;background:#fff;color:#14213d;font:inherit;font-weight:600;cursor:pointer}
+.dtl:hover{background:#f1efe6}
+#dmodal{position:fixed;inset:0;background:rgba(20,33,61,.62);z-index:9999;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
+.dbox{position:relative;background:#fff;border-radius:16px;max-width:760px;width:100%;padding:26px 24px 30px;box-shadow:0 20px 60px rgba(0,0,0,.35);color:#14213d}
+.dclose{position:absolute;top:10px;inset-inline-end:12px;border:0;background:#f1efe6;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;color:#14213d}
+.dtop{display:flex;gap:22px;align-items:flex-start;margin-top:6px}
+.dcov{width:200px;max-width:38%;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.28);flex:none}
+.dside{flex:1;min-width:0}.dside h2{margin:0 0 6px;font-size:22px;line-height:1.5}.dau{color:#5b6478;margin-bottom:6px}
+.dact{margin-top:10px}.dact .order{display:block}
+.dbox h3{margin:24px 0 8px;font-size:17px;border-bottom:1.5px solid #e6e1d0;padding-bottom:6px}
+.dsum{line-height:2;margin:0;color:#2b3550}
+.dtab{width:100%;border-collapse:collapse}.dtab th{text-align:start;font-weight:600;color:#5b6478;width:38%;padding:7px 0;vertical-align:top}.dtab td{padding:7px 0;border-bottom:1px solid #f0ece0}.dtab tr:last-child td{border-bottom:0}
+.dch{margin:0;padding-inline-start:30px;line-height:1.9}.dch li{padding:2px 0}
+@media(max-width:560px){.dtop{flex-direction:column;align-items:center}.dcov{max-width:60%}.dside{width:100%}.dbox{padding:22px 16px 26px}}
 </style>
 <script>try{if(sessionStorage.getItem('anadir-splash'))document.documentElement.className+=' nosplash'}catch(e){}</script>
 <style>
@@ -166,6 +181,7 @@ var ct=el('div','bct'),k;if(b.seller==='anadir'){k=el('a',null,t[8]);k.href=url+
 k.href=b.contact_type==='email'?'mailto:'+encodeURIComponent(b.contact_value)+'?subject='+encodeURIComponent(b.title)+'&body='+encodeURIComponent(m):'https://wa.me/'+b.contact_value+'?text='+encodeURIComponent(m)}ct.append(k);
 var rs=el('span');rs.setAttribute('data-rv-stars',b.id);c.append(ia,h,rs,a,s,more,pr,ct);g.append(c)});if(window.AnadirReviews)AnadirReviews.init()}
 fetch('api/books').then(function(r){return r.ok?r.json():{books:[]}}).then(function(j){books=j.books||[];if(books.length){document.getElementById('authors-books').hidden=false;draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}}).catch(function(){})})();</script>
+<script src="sulh-data.js"></script>
 <script>(function(){
 var ORDER=[5,1,2,3,4,0];
 var PR={5:[250,150],1:[400,250],2:[300,150],3:[350,200],4:[350,200],0:[1200,650]};
@@ -173,9 +189,9 @@ var TI={ar:['من الخصام إلى الوئام — الكتاب كاملًا
 fr:['Le livre complet (les 4 tomes)','Tome 1 : Les compétences du réconciliateur','Tome 2 : Réconcilier la famille','Tome 3 : Réconcilier la société','Tome 4 : La méthode du réconciliateur et ses outils','Guide pratique : la réconciliation entre les personnes'],
 en:['The Complete Book (all 4 volumes)',"Volume 1: The Reconciler's Skills",'Volume 2: Reconciling the Family','Volume 3: Reconciling Society',"Volume 4: The Reconciler's Method and Tools",'A Guide to Reconciliation Between People']};
 var FULL={ar:'من الخصام إلى الوئام',fr:'De la discorde à la concorde',en:'From Discord to Concord'};
-var X={ar:{h:'سلسلة «من الخصام إلى الوئام»: إصلاح ذات البين',p:'دليل الجيب وأربعة أجزاء والكتاب كاملًا، بالعربية والفرنسية والإنجليزية. الجزء الأول مجاني: نزّله واحصل على رمزك فورًا. الباقي: نزّل الملف المقفل ثم اطلب رمزه.',u:'أقل من 25 سنة',o:'25 سنة فأكثر',da:'دج',dl:'تنزيل الملف المقفل',wa:'الرمز عبر واتساب',ml:'بالبريد',ot:'الطبعات الأخرى:',msg:'السلام عليكم، أريد رمز كتاب «{t}».',pk:'دليل الجيب',fr:'مجانًا',fb:'مجاني: خذ رمزك الآن',gb:'احصل على رمزك المجاني',em:'بريدك الإلكتروني',go:'احصل على الرمز',yc:'رمزك المجاني',cp:'نسخ',cd:'تم النسخ',al:'سبق أن طلبتَ رمزًا لهذا الكتاب، وهذا هو:',st:'الخطوات: ١) نزّل الملف المقفل أعلاه. ٢) ثبّت «قارئ النذير». ٣) افتح الملف بالقارئ وأدخل الرمز. الرمز يعمل على حاسوب واحد.',rd:'تحميل قارئ النذير',er:'تعذّر الحصول على الرمز، تحقق من بريدك وأعد المحاولة.',sl:'محاولات كثيرة، أعد المحاولة بعد قليل.'},
-fr:{h:'La série « De la discorde à la concorde » : la réconciliation',p:'Le guide de poche, les quatre tomes et le livre complet, en arabe, en français et en anglais. Le tome 1 est gratuit : téléchargez-le et obtenez votre code tout de suite. Pour les autres, téléchargez le fichier verrouillé puis demandez son code.',u:'Moins de 25 ans',o:'25 ans et plus',da:'DA',dl:'Télécharger le fichier verrouillé',wa:'Code par WhatsApp',ml:'Par e-mail',ot:'Autres éditions :',msg:'Bonjour, je souhaite le code du livre « {t} ».',pk:'Guide de poche',fr:'Gratuit',fb:'Gratuit : prenez votre code maintenant',gb:'Obtenir mon code gratuit',em:'Votre adresse e-mail',go:'Obtenir le code',yc:'Votre code gratuit',cp:'Copier',cd:'Copié',al:'Vous avez déjà demandé un code pour ce livre, le voici :',st:'Étapes : 1) Téléchargez le fichier verrouillé ci-dessus. 2) Installez A-NADIR Reader. 3) Ouvrez le fichier avec le lecteur et saisissez le code. Le code fonctionne sur un seul ordinateur.',rd:'Télécharger A-NADIR Reader',er:'Impossible d’obtenir le code, vérifiez votre e-mail et réessayez.',sl:'Trop de tentatives, réessayez dans un moment.'},
-en:{h:'The “From Discord to Concord” series: reconciliation',p:'The pocket guide, the four volumes and the complete book, in Arabic, French and English. Volume 1 is free: download it and get your code right away. For the others, download the locked file, then ask for its code.',u:'Under 25',o:'25 and over',da:'DA',dl:'Download the locked file',wa:'Code by WhatsApp',ml:'By e-mail',ot:'Other editions:',msg:'Hello, I would like the code for the book “{t}”.',pk:'Pocket guide',fr:'Free',fb:'Free: get your code now',gb:'Get my free code',em:'Your email address',go:'Get the code',yc:'Your free code',cp:'Copy',cd:'Copied',al:'You already asked for a code for this book, here it is:',st:'Steps: 1) Download the locked file above. 2) Install A-NADIR Reader. 3) Open the file with the Reader and enter the code. The code works on one computer.',rd:'Download A-NADIR Reader',er:'Could not get the code, check your email and try again.',sl:'Too many tries, please try again in a moment.'}};
+var X={ar:{dt:'تفاصيل الكتاب',h:'سلسلة «من الخصام إلى الوئام»: إصلاح ذات البين',p:'دليل الجيب وأربعة أجزاء والكتاب كاملًا، بالعربية والفرنسية والإنجليزية. الجزء الأول مجاني: نزّله واحصل على رمزك فورًا. الباقي: نزّل الملف المقفل ثم اطلب رمزه.',u:'أقل من 25 سنة',o:'25 سنة فأكثر',da:'دج',dl:'تنزيل الملف المقفل',wa:'الرمز عبر واتساب',ml:'بالبريد',ot:'الطبعات الأخرى:',msg:'السلام عليكم، أريد رمز كتاب «{t}».',pk:'دليل الجيب',fr:'مجانًا',fb:'مجاني: خذ رمزك الآن',gb:'احصل على رمزك المجاني',em:'بريدك الإلكتروني',go:'احصل على الرمز',yc:'رمزك المجاني',cp:'نسخ',cd:'تم النسخ',al:'سبق أن طلبتَ رمزًا لهذا الكتاب، وهذا هو:',st:'الخطوات: ١) نزّل الملف المقفل أعلاه. ٢) ثبّت «قارئ النذير». ٣) افتح الملف بالقارئ وأدخل الرمز. الرمز يعمل على حاسوب واحد.',rd:'تحميل قارئ النذير',er:'تعذّر الحصول على الرمز، تحقق من بريدك وأعد المحاولة.',sl:'محاولات كثيرة، أعد المحاولة بعد قليل.'},
+fr:{dt:'Détails du livre',h:'La série « De la discorde à la concorde » : la réconciliation',p:'Le guide de poche, les quatre tomes et le livre complet, en arabe, en français et en anglais. Le tome 1 est gratuit : téléchargez-le et obtenez votre code tout de suite. Pour les autres, téléchargez le fichier verrouillé puis demandez son code.',u:'Moins de 25 ans',o:'25 ans et plus',da:'DA',dl:'Télécharger le fichier verrouillé',wa:'Code par WhatsApp',ml:'Par e-mail',ot:'Autres éditions :',msg:'Bonjour, je souhaite le code du livre « {t} ».',pk:'Guide de poche',fr:'Gratuit',fb:'Gratuit : prenez votre code maintenant',gb:'Obtenir mon code gratuit',em:'Votre adresse e-mail',go:'Obtenir le code',yc:'Votre code gratuit',cp:'Copier',cd:'Copié',al:'Vous avez déjà demandé un code pour ce livre, le voici :',st:'Étapes : 1) Téléchargez le fichier verrouillé ci-dessus. 2) Installez A-NADIR Reader. 3) Ouvrez le fichier avec le lecteur et saisissez le code. Le code fonctionne sur un seul ordinateur.',rd:'Télécharger A-NADIR Reader',er:'Impossible d’obtenir le code, vérifiez votre e-mail et réessayez.',sl:'Trop de tentatives, réessayez dans un moment.'},
+en:{dt:'Book details',h:'The “From Discord to Concord” series: reconciliation',p:'The pocket guide, the four volumes and the complete book, in Arabic, French and English. Volume 1 is free: download it and get your code right away. For the others, download the locked file, then ask for its code.',u:'Under 25',o:'25 and over',da:'DA',dl:'Download the locked file',wa:'Code by WhatsApp',ml:'By e-mail',ot:'Other editions:',msg:'Hello, I would like the code for the book “{t}”.',pk:'Pocket guide',fr:'Free',fb:'Free: get your code now',gb:'Get my free code',em:'Your email address',go:'Get the code',yc:'Your free code',cp:'Copy',cd:'Copied',al:'You already asked for a code for this book, here it is:',st:'Steps: 1) Download the locked file above. 2) Install A-NADIR Reader. 3) Open the file with the Reader and enter the code. The code works on one computer.',rd:'Download A-NADIR Reader',er:'Could not get the code, check your email and try again.',sl:'Too many tries, please try again in a moment.'}};
 var LN={ar:'العربية',fr:'Français',en:'English'};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function name(l,n){return n===0?(l==='ar'?TI.ar[0]:FULL[l]+' — '+TI[l][0]):FULL[l]+' — '+TI[l][n]}
@@ -198,12 +214,32 @@ cb.onclick=function(){try{navigator.clipboard.writeText(o.j.code).then(function(
 var s=el('div',null,x.st);s.style.cssText='font-size:13.5px;line-height:1.8;margin-top:10px;color:#3a4358;text-align:start';
 var rd=el('a',null,x.rd);rd.href='download/reader';rd.style.cssText='display:inline-block;margin-top:6px;font-weight:700;color:#14213d';ok.append(t,cd,cb,s,rd);box.append(ok)}).catch(function(){go.disabled=false;msg.textContent=x.er})};
 return box}
+
+function openD(n,l,id,tt,acts){var D=window.SULHD;if(!D)return;var L=D.L[l],k=String(n),old=document.getElementById('dmodal');if(old)old.remove();
+var ov=el('div');ov.id='dmodal';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',tt);ov.dir=l==='ar'?'rtl':'ltr';
+var bx=el('div','dbox'),cl=el('button','dclose','✕');cl.type='button';cl.setAttribute('aria-label',L.x);bx.append(cl);
+var top=el('div','dtop'),im=el('img','dcov');im.src='cover-sulh-'+l+'-'+n+'.jpg';im.alt='';top.append(im);
+var side=el('div','dside'),h=el('h2',null,tt);h.dir='auto';side.append(h);
+var au=el('div','dau',L.au+': '+L.au_n);side.append(au);var rs=el('span');rs.setAttribute('data-rv-stars',id);side.append(rs);
+var act=el('div','dact');side.append(act);top.append(side);bx.append(top);
+var sm=el('h3',null,L.sm);bx.append(sm);var p=el('p','dsum',D.S[l][k]);p.dir='auto';bx.append(p);
+var st=n===5?'5.5 × 8.5':'6 × 9',cm=n===5?'14 × 21.6':'15.2 × 22.9',first={1:1,2:8,3:13,4:19,5:1,0:1}[n],list=D.C[l][k];
+var rows=[[L.pg,String(D.P[l][k])],[L.ch,String(n===0?24:list.length)],[L.ln,LN[l]],[L.au,L.au_n],[L.pu,L.pu_n],[L.yr,'2026'],[L.sr,FULL[l]+(n>0&&n<5?' · '+L.vol.replace('{n}',n):n===0?' · '+L.ofx:' · '+L.gd)],[L.sz,st+' in ('+cm+' cm)'],[L.dr,l==='ar'?L.rtl:L.ltr],[L.fm,L.fv]];
+var pd=el('h3',null,L.pd);bx.append(pd);var tb=el('table','dtab');rows.forEach(function(r){var tr=el('tr'),a=el('th',null,r[0]),b=el('td',null,r[1]);b.dir='auto';tr.append(a,b);tb.append(tr)});bx.append(tb);
+var ih=el('h3',null,L.in);bx.append(ih);var ol=el('ol','dch');ol.start=first;ol.dir=l==='ar'?'rtl':'ltr';list.forEach(function(t){var li=el('li',null,t);li.dir='auto';ol.append(li)});bx.append(ol);
+ov.append(bx);document.body.append(ov);document.body.style.overflow='hidden';
+acts(act);if(window.AnadirReviews)AnadirReviews.init();
+function close(){ov.remove();document.body.style.overflow='';document.removeEventListener('keydown',kd);if(last&&last.focus)last.focus()}
+var last=document.activeElement;function kd(e){if(e.key==='Escape')close()}document.addEventListener('keydown',kd);
+cl.onclick=close;ov.onclick=function(e){if(e.target===ov)close()};cl.focus()}
 function draw(){var l=X[document.documentElement.lang]?document.documentElement.lang:'ar',x=X[l],g=document.getElementById('sl-grid');
-document.getElementById('sl-h').textContent=x.h;document.getElementById('sl-p').textContent=x.p;g.textContent='';
+var dm=document.getElementById('dmodal');if(dm){dm.remove();document.body.style.overflow=''}document.getElementById('sl-h').textContent=x.h;document.getElementById('sl-p').textContent=x.p;g.textContent='';
 ORDER.forEach(function(n){var id='sulh-'+l+'-'+n,file='books/Sulh-'+l.toUpperCase()+'-'+n+'.pbook',tt=n===0&&l==='ar'?TI.ar[0]:(n===5?x.pk+' · '+TI[l][5]:(n===0?TI[l][0]:TI[l][n])),c=el('div','bcard');
-var im=el('img','bcovi');im.src='cover-sulh-'+l+'-'+n+'.jpg';im.alt='';im.loading='lazy';im.width=480;im.height=n===5?746:725;c.append(im);
-var h=el('h3'),hl=el('span','bkl',tt);h.dir='auto';h.append(hl);c.append(h);
+var im=el('img','bcovi');im.src='cover-sulh-'+l+'-'+n+'.jpg';im.alt=tt;im.loading='lazy';im.width=480;im.height=n===5?746:725;im.style.cursor='pointer';im.onclick=function(){openD(n,l,id,tt,acts)};c.append(im);
+var h=el('h3'),hl=el('a','bkl',tt);hl.href='#'+id;hl.onclick=function(e){e.preventDefault();openD(n,l,id,tt,acts)};h.dir='auto';h.append(hl);c.append(h);
+var dtb=el('button','dtl','ⓘ '+x.dt);dtb.type='button';dtb.onclick=function(){openD(n,l,id,tt,acts)};c.append(dtb);
 var rs=el('span');rs.setAttribute('data-rv-stars',id);c.append(rs);
+function acts(c){
 var FREE=n===1;
 var pr=el('div','bpr'),d1=el('div'),d2=el('div'),b1=el('b',null,PR[n][1]+' '+x.da),b2=el('b',null,PR[n][0]+' '+x.da);b1.dir=b2.dir=l==='ar'?'rtl':'ltr';
 d1.append(el('span',null,x.u),b1);d2.append(el('span',null,x.o),b2);pr.append(d1,d2);
@@ -212,6 +248,9 @@ var dl=el('a','order',x.dl);dl.href=file;dl.setAttribute('download','');c.append
 var m=x.msg.replace('{t}',name(l,n)),ct=el('div','bct'),w=el('a',null,x.wa);w.href='https://wa.me/33766884953?text='+encodeURIComponent(m);w.target='_blank';w.rel='noopener';
 var ma=el('a',null,x.ml);ma.href='mailto:contact@a-nadir.com?subject='+encodeURIComponent(name(l,n))+'&body='+encodeURIComponent(m);if(FREE){c.append(claimUI(x,id,l))}else{ct.append(w,ma);c.append(ct)}
 var ot=el('div','note'),s=el('span',null,x.ot+' ');ot.append(s);['ar','fr','en'].filter(function(k){return k!==l}).forEach(function(k,i){if(i)ot.append(document.createTextNode(' · '));var a=el('a',null,LN[k]);a.href='books/Sulh-'+k.toUpperCase()+'-'+n+'.pbook';a.setAttribute('download','');ot.append(a)});c.append(ot);
+}
+acts(c);
+
 g.append(c)});if(window.AnadirReviews)AnadirReviews.init()}
 draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();</script>
 <footer><div class="wrap"><div class="slogan"><div class="slogan-ar" lang="ar">﴿ نٓ وَالْقَلَمِ وَمَا يَسْطُرُونَ ﴾</div><div class="slogan-tr slogan-trx"></div></div><div id="contact-line"></div><div>© 2026 النذير للنشر · A-NADIR Publications</div></div></footer>
